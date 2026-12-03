@@ -1,1 +1,131 @@
 
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173b68">
+<title>OLIVALA MINISTRIES – SONG BOOK</title>
+<style>
+:root{--navy:#173b68;--blue:#24558a;--gold:#d8ad54;--bg:#f4f7fb;--ink:#172338;--muted:#64748b;--line:#dce4ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Telugu","Gautami","Nirmala UI",system-ui,sans-serif}
+header{background:linear-gradient(135deg,#102b4d,#24558a);color:white;padding:28px 18px 24px;text-align:center;border-bottom:4px solid var(--gold)}
+.brand{font-size:12px;letter-spacing:2px;color:#f4d995;font-weight:700}.logo{width:62px;height:62px;border:2px solid #f4d995;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-size:27px}
+h1{font-size:clamp(22px,5vw,32px);margin:7px 0}.sub{font-size:13px;color:#dbe7f5}
+main{max-width:850px;margin:22px auto;padding:0 14px 48px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.toolbar input{flex:1;min-width:180px}
+input,textarea,button{font:inherit}input,textarea{border:1px solid var(--line);border-radius:12px;padding:12px;background:white;color:var(--ink);width:100%}
+button{border:0;border-radius:11px;padding:11px 15px;background:var(--navy);color:white;font-weight:650;cursor:pointer}
+button.secondary{background:#e7eef7;color:var(--navy)}button.danger{background:#a93232}button.gold{background:#d8ad54;color:#172338}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;margin:10px 0;box-shadow:0 4px 16px #193b6410}
+.song{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;width:100%;background:white;color:var(--ink);padding:13px 5px}
+.song strong{font-size:16px}.num{background:#edf3fa;color:var(--navy);border-radius:9px;padding:8px 10px;font-weight:800}
+.hidden{display:none!important}.muted{color:var(--muted);font-size:13px}.lyrics{white-space:pre-wrap;line-height:2.05;font-size:17px}.section{font-weight:800;color:var(--blue);margin-top:17px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.topline{display:flex;justify-content:space-between;gap:10px;align-items:center}
+dialog{border:0;border-radius:18px;max-width:480px;width:calc(100% - 28px);padding:22px;box-shadow:0 20px 80px #0004}dialog::backdrop{background:#07182dbb}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+@media(min-width:600px){main{padding-left:22px;padding-right:22px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" aria-label="Music book">♫</div>
+  <div class="brand">OLIVALA MINISTRIES</div>
+  <h1>SONG BOOK</h1>
+  <div class="sub">Church Songs Collection</div>
+</header>
+<main>
+  <section id="home">
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="పాట పేరు లేదా నంబర్ వెతకండి…" aria-label="పాట వెతకండి">
+      <button class="secondary" id="adminBtn">Admin Login</button>
+    </div>
+    <div class="card">
+      <div class="topline"><strong>పాటల జాబితా</strong><span class="muted" id="count"></span></div>
+      <div id="songList"></div>
+    </div>
+  </section>
+  <section id="detail" class="hidden">
+    <div class="row" style="margin-bottom:12px"><button class="secondary" id="backBtn">← పాటల జాబితా</button><span></span></div>
+    <article class="card">
+      <div class="topline"><span class="muted" id="songNumber"></span><span class="muted">OLIVALA MINISTRIES</span></div>
+      <h2 id="songTitle"></h2>
+      <div id="lyrics" class="lyrics"></div>
+      <div id="editActions" class="row hidden" style="margin-top:18px">
+        <button id="editBtn">Edit</button><button class="danger" id="deleteBtn">Remove</button>
+      </div>
+    </article>
+  </section>
+  <section id="adminPanel" class="card hidden">
+    <div class="topline"><strong>Admin – పాటల నిర్వహణ</strong><button class="secondary" id="logoutBtn">Logout</button></div>
+    <p class="muted">కొత్త పాట చేర్చండి లేదా ఉన్న పాటను మార్చండి. మార్పులు ఈ browser‌లో సేవ్ అవుతాయి.</p>
+    <button class="gold" id="addBtn">+ కొత్త పాట Add చేయండి</button>
+    <div class="row" style="margin-top:12px">
+      <button class="secondary" id="exportBtn">Backup Export</button>
+      <button class="secondary" id="importBtn">Backup Import</button>
+      <input id="importFile" type="file" accept="application/json" class="hidden">
+    </div>
+  </section>
+</main>
+<footer>OLIVALA MINISTRIES · SONG BOOK</footer>
+
+<dialog id="loginDialog">
+  <h3>Admin Login</h3><p class="muted">Demo PIN: 2468 (Publish చేయడానికి ముందు secure server login ఏర్పాటు చేయాలి.)</p>
+  <input id="pin" type="password" inputmode="numeric" placeholder="Admin PIN">
+  <div class="row" style="margin-top:14px"><button id="loginSubmit">Login</button><button class="secondary" id="loginCancel">Cancel</button></div>
+  <p id="loginError" class="muted"></p>
+</dialog>
+<dialog id="songDialog">
+  <h3 id="formHeading">పాట చేర్చండి</h3>
+  <label>పాట పేరు</label><input id="formTitle" placeholder="పాట పేరు">
+  <label style="display:block;margin-top:12px">పాట వివరాలు (ప: / చ 1: / చ 2: / చ 3:)</label>
+  <textarea id="formLyrics" rows="11" placeholder="ప:&#10;...&#10;&#10;చ 1:&#10;..."></textarea>
+  <div class="row" style="margin-top:14px"><button id="saveSong">Save</button><button class="secondary" id="cancelSong">Cancel</button></div>
+  <p id="formError" class="muted"></p>
+</dialog>
+<script>
+const KEY="olivala_songbook_v1";
+const seed=[{id:1,title:"నిన్ను నేను విడువనయ్య",lyrics:"",note:"పాట పూర్తి సాహిత్యం ఇంకా నమోదు చేయలేదు."}];
+let songs=load(),isAdmin=false,currentId=null,editingId=null;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||seed}catch{return seed}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(songs))}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderList(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ const filtered=songs.filter(s=>(s.title+" "+s.id).toLowerCase().includes(q));
+ document.getElementById("count").textContent=`${filtered.length} పాటలు`;
+ document.getElementById("songList").innerHTML=filtered.length?filtered.map(s=>`<button class="song" data-id="${s.id}"><span><span class="num">${s.id}</span>　<strong>${esc(s.title)}</strong></span><span>›</span></button>`).join(""):'<p class="muted">పాటలు కనిపించలేదు.</p>';
+ document.querySelectorAll(".song").forEach(b=>b.onclick=()=>openSong(Number(b.dataset.id)));
+}
+function openSong(id){
+ currentId=id;const s=songs.find(x=>x.id===id);if(!s)return;
+ document.getElementById("home").classList.add("hidden");document.getElementById("adminPanel").classList.add("hidden");document.getElementById("detail").classList.remove("hidden");
+ document.getElementById("songNumber").textContent="పాట నం. "+s.id;document.getElementById("songTitle").textContent=s.title;
+ document.getElementById("lyrics").textContent=s.lyrics||s.note||"పాట సాహిత్యం త్వరలో చేర్చబడుతుంది.";
+ document.getElementById("editActions").classList.toggle("hidden",!isAdmin);
+}
+function home(){document.getElementById("detail").classList.add("hidden");document.getElementById("home").classList.remove("hidden");if(isAdmin)document.getElementById("adminPanel").classList.remove("hidden");renderList()}
+document.getElementById("search").addEventListener("input",renderList);
+document.getElementById("backBtn").onclick=home;
+document.getElementById("adminBtn").onclick=()=>document.getElementById("loginDialog").showModal();
+document.getElementById("loginCancel").onclick=()=>document.getElementById("loginDialog").close();
+document.getElementById("loginSubmit").onclick=()=>{if(document.getElementById("pin").value==="2468"){isAdmin=true;document.getElementById("loginDialog").close();document.getElementById("adminPanel").classList.remove("hidden");document.getElementById("adminBtn").textContent="Admin Active";if(currentId)openSong(currentId)}else document.getElementById("loginError").textContent="PIN సరైంది కాదు."};
+document.getElementById("logoutBtn").onclick=()=>{isAdmin=false;document.getElementById("adminPanel").classList.add("hidden");document.getElementById("editActions").classList.add("hidden");document.getElementById("adminBtn").textContent="Admin Login";home()};
+function showForm(id=null){editingId=id;const s=songs.find(x=>x.id===id);document.getElementById("formHeading").textContent=s?"పాట మార్చండి":"కొత్త పాట చేర్చండి";document.getElementById("formTitle").value=s?.title||"";document.getElementById("formLyrics").value=s?.lyrics||"";document.getElementById("formError").textContent="";document.getElementById("songDialog").showModal()}
+document.getElementById("addBtn").onclick=()=>showForm();
+document.getElementById("editBtn").onclick=()=>showForm(currentId);
+document.getElementById("cancelSong").onclick=()=>document.getElementById("songDialog").close();
+document.getElementById("saveSong").onclick=()=>{
+ const title=document.getElementById("formTitle").value.trim(),lyrics=document.getElementById("formLyrics").value.trim();
+ if(!title){document.getElementById("formError").textContent="పాట పేరు నమోదు చేయండి.";return}
+ if(editingId){const s=songs.find(x=>x.id===editingId);s.title=title;s.lyrics=lyrics;currentId=editingId}
+ else{const id=Math.max(0,...songs.map(s=>s.id))+1;songs.push({id,title,lyrics});currentId=id}
+ persist();document.getElementById("songDialog").close();renderList();openSong(currentId);
+};
+document.getElementById("deleteBtn").onclick=()=>{const s=songs.find(x=>x.id===currentId);if(s&&confirm(`“${s.title}” పాటను తొలగించాలా?`)){songs=songs.filter(x=>x.id!==currentId);persist();currentId=null;home()}};
+document.getElementById("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(songs,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="olivala-songbook-backup.json";a.click();URL.revokeObjectURL(a.href)};
+document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();
+document.getElementById("importFile").onchange=async e=>{try{const data=JSON.parse(await e.target.files[0].text());if(!Array.isArray(data))throw Error();songs=data;persist();renderList();alert("Backup import అయింది.")}catch{alert("Backup file సరైంది కాదు.")}};
+renderList();
+</script>
+</body></html>
