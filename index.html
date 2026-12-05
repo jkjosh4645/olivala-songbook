@@ -1,168 +1,161 @@
 <!doctype html>
 <html lang="te">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#173b68">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#145b45">
 <title>OLIVALA MINISTRIES – SONG BOOK</title>
 <style>
-:root{--navy:#173b68;--blue:#24558a;--gold:#d8ad54;--bg:#f4f7fb;--ink:#172338;--muted:#64748b;--line:#dce4ef}
+:root{--navy:#145b45;--blue:#1d7658;--gold:#c5a66a;--bg:#f5f2e9;--ink:#20352d;--muted:#68776e;--line:#dce3d9;--surface:#fffdf7}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Telugu","Gautami","Nirmala UI",system-ui,sans-serif}
-header{background:linear-gradient(135deg,#102b4d,#24558a);color:white;padding:28px 18px 24px;text-align:center;border-bottom:4px solid var(--gold)}
-.brand{font-size:12px;letter-spacing:2px;color:#f4d995;font-weight:700}.logo{width:62px;height:62px;border:2px solid #f4d995;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-size:27px}
-h1{font-size:clamp(22px,5vw,32px);margin:7px 0}.sub{font-size:13px;color:#dbe7f5}
-main{max-width:1040px;margin:22px auto;padding:0 14px 48px}.app-layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:14px}.sidebar{background:white;border:1px solid var(--line);border-radius:17px;padding:12px;height:max-content;position:sticky;top:12px}.sidebar button{display:block;width:100%;text-align:left;margin:4px 0;background:#e7eef7;color:var(--navy)}.sidebar button.active{background:var(--navy);color:white}.workspace{min-width:0}@media(max-width:600px){.app-layout{grid-template-columns:1fr}.sidebar{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.sidebar button{margin:0}}
-.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.toolbar input{flex:1;min-width:180px}
-input,textarea,button{font:inherit}input,textarea{border:1px solid var(--line);border-radius:12px;padding:12px;background:white;color:var(--ink);width:100%}
-button{border:0;border-radius:11px;padding:11px 15px;background:var(--navy);color:white;font-weight:650;cursor:pointer}
-button.secondary{background:#e7eef7;color:var(--navy)}button.danger{background:#a93232}button.gold{background:#d8ad54;color:#172338}
-.card{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;margin:10px 0;box-shadow:0 4px 16px #193b6410}
-.song{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;width:100%;background:white;color:var(--ink);padding:13px 5px}
-.song strong{font-size:16px}.num{background:#edf3fa;color:var(--navy);border-radius:9px;padding:8px 10px;font-weight:800}
-.hidden{display:none!important}.muted{color:var(--muted);font-size:13px}.lyrics{white-space:pre-wrap;line-height:2.05;font-size:17px}.section{font-weight:800;color:var(--blue);margin-top:17px}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.topline{display:flex;justify-content:space-between;gap:10px;align-items:center}
-dialog{border:0;border-radius:18px;max-width:480px;width:calc(100% - 28px);padding:22px;box-shadow:0 20px 80px #0004}dialog::backdrop{background:#07182dbb}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+header{background:linear-gradient(135deg,#103d31,#17664d);color:white;padding:16px 14px 20px;border-bottom:4px solid var(--gold)}
+.headrow{max-width:900px;margin:auto;display:flex;align-items:center;gap:10px}.headtext{flex:1;text-align:center;min-width:0}.brand{font-size:12px;letter-spacing:2px;color:#e8d7ad;font-weight:800}.logo{width:52px;height:52px;border:2px solid #e8d7ad;border-radius:50%;display:grid;place-items:center;object-fit:cover;font-size:24px;flex:none}h1{font-size:clamp(20px,5vw,29px);margin:4px 0}.sub{font-size:12px;color:#e0eee5}
+.iconbtn{font-size:23px;padding:7px 11px;background:#ffffff18;color:white}.loginbtn{font-size:12px;padding:9px 12px;background:#e8d7ad;color:#173e31}.langbtn{font-size:12px;padding:9px 10px;background:#ffffff20;color:white;border:1px solid #ffffff55;white-space:nowrap}
+main{max-width:850px;margin:20px auto;padding:0 14px 50px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:13px}.toolbar input{flex:1;min-width:150px}
+input,textarea,select,button{font:inherit}input,textarea,select{border:1px solid var(--line);border-radius:11px;padding:11px;background:var(--surface);color:var(--ink);width:100%}button{border:0;border-radius:11px;padding:10px 14px;background:var(--navy);color:white;font-weight:650;cursor:pointer}button.secondary{background:#e7eee7;color:#145b45}button.danger{background:#a93232}button.gold{background:#c5a66a;color:#20352d}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0;box-shadow:0 4px 16px #193b6410}.song{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;width:100%;background:transparent;color:var(--ink);padding:13px 4px;border-bottom:1px solid var(--line);border-radius:0}.song:last-child{border:0}.num{display:inline-block;background:#e9f1e9;color:#145b45;border-radius:8px;padding:6px 9px;font-weight:800;margin-right:8px}
+.hidden{display:none!important}.muted{color:var(--muted);font-size:13px}.lyrics{white-space:pre-wrap;line-height:2.05;font-size:17px}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.topline{display:flex;justify-content:space-between;gap:10px;align-items:center}.field{display:block;margin:12px 0 5px;font-size:13px;font-weight:700}
+dialog{border:0;border-radius:18px;max-width:490px;width:calc(100% - 28px);padding:21px;background:var(--surface);color:var(--ink);box-shadow:0 20px 80px #0004}dialog::backdrop{background:#07182dbb}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+#drawerShade{position:fixed;inset:0;background:#07182d88;z-index:10}#sidebar{position:fixed;z-index:11;inset:0 auto 0 0;width:min(82vw,310px);background:var(--surface);padding:18px;box-shadow:10px 0 35px #0002;transform:translateX(-105%);transition:transform .22s;overflow:auto}#sidebar.open{transform:translateX(0)}.sidehead{display:flex;align-items:center;gap:10px;margin-bottom:20px}.sidehead .logo{width:46px;height:46px;border-color:var(--gold);color:var(--navy)}.navitem{width:100%;text-align:left;background:transparent;color:var(--ink);margin:3px 0;padding:12px;border-radius:10px}.navitem.active,.navitem:hover{background:#eaf1e9;color:var(--navy)}.sidecaption{font-size:11px;color:var(--muted);font-weight:800;margin:18px 8px 6px}.folderchecks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.folderchecks label{display:flex;align-items:center;gap:7px;padding:9px;border:1px solid var(--line);border-radius:9px;font-size:13px}.folderchecks input{width:auto;margin:0}
+.membership-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.membership-row:last-child{border:0}
+@media(max-width:430px){.headrow{gap:6px}.logo{width:42px;height:42px}.langbtn{padding:8px 7px;font-size:11px}.loginbtn{padding:8px 9px}}
 @media(min-width:600px){main{padding-left:22px;padding-right:22px}}
 </style>
 </head>
 <body>
-<header>
-  <div class="logo" aria-label="Music book">♫</div>
-  <div class="brand">OLIVALA MINISTRIES</div>
-  <h1>SONG BOOK</h1>
-  <div class="sub">Church Songs Collection</div>
-</header>
+<div id="drawerShade" class="hidden"></div>
+<aside id="sidebar" aria-label="Navigation menu">
+ <div class="sidehead"><div id="sideLogo" class="logo">♫</div><div><b>OLIVALA MINISTRIES</b><div class="muted">SONG BOOK</div></div></div>
+ <button class="navitem active" data-view="telugu">♫　తెలుగు పాటలు</button>
+ <button class="navitem" data-view="english">♫　English Songs</button>
+ <button class="navitem" data-view="favorites">♡　Favorites</button>
+ <div class="sidecaption">SONG FOLDERS</div><div id="folderNav"></div>
+ <button class="navitem" id="sidebarAddFolder">＋ Add Folder</button>
+ <div class="sidecaption">SETTINGS</div><button class="navitem" id="sideLogin">Login / Admin</button>
+  <button class="navitem" id="sideMembers">♧　Members</button>
+</aside>
+<header><div class="headrow">
+ <button class="iconbtn" id="menuBtn" aria-label="Open menu">☰</button>
+ <div id="headerLogo" class="logo">♫</div>
+ <div class="headtext"><div class="brand">OLIVALA MINISTRIES</div><h1>SONG BOOK</h1><div class="sub">VINUKONDA · CHURCH SONGS</div></div>
+ <button class="langbtn" id="languageBtn">తెలుగు / English</button><button class="loginbtn" id="adminBtn">Login</button>
+</div></header>
 <main>
- <div class="app-layout">
-  <nav class="sidebar" aria-label="Main navigation">
-   <button class="active" data-page="home">Home</button>
-   <button data-page="home">Songs</button>
-   <button data-page="folders">Folders</button>
-   <button data-page="adminPanel">Admin</button>
-   <button data-page="members">Members</button>
-  </nav>
-  <div class="workspace">
-  <section id="home">
-    <div class="toolbar">
-      <input id="search" type="search" placeholder="పాట పేరు లేదా నంబర్ వెతకండి…" aria-label="పాట వెతకండి">
-      <button class="secondary" id="adminBtn">Login</button>
-    </div>
-    <div class="card">
-      <div class="topline"><strong>పాటల జాబితా</strong><span class="muted" id="count"></span></div>
-      <div id="songList"></div>
-    </div>
-  </section>
-  <section id="detail" class="hidden">
-    <div class="row" style="margin-bottom:12px"><button class="secondary" id="backBtn">← పాటల జాబితా</button><span></span></div>
-    <article class="card">
-      <div class="topline"><span class="muted" id="songNumber"></span><span class="muted">OLIVALA MINISTRIES</span></div>
-      <h2 id="songTitle"></h2>
-      <div id="lyrics" class="lyrics"></div>
-      <div id="editActions" class="row hidden" style="margin-top:18px">
-        <button id="editBtn">Edit</button><button class="danger" id="deleteBtn">Remove</button>
-      </div>
-    </article>
-  </section>
-  <section id="adminPanel" class="card hidden">
-    <div class="topline"><strong>Admin – పాటల నిర్వహణ</strong><button class="secondary" id="logoutBtn">Logout</button></div>
-    <p class="muted">కొత్త పాట చేర్చండి లేదా ఉన్న పాటను మార్చండి. ఈ వెర్షన్‌లో మార్పులు ఈ browser‌లో వెంటనే సేవ్ అవుతాయి.</p>
-    <div class="card"><strong>Members List</strong><div id="adminMembers" class="muted">ఇంకా సభ్యులు లేరు.</div></div>
-    <div class="card"><strong>Folders</strong><div class="muted">Sad, Christmas, Easter, Slow, Worship, Prayer, Praise</div></div>
-    <button class="gold" id="addBtn">+ కొత్త పాట Add చేయండి</button>
-    <div class="row" style="margin-top:12px">
-      <button class="secondary" id="exportBtn">Backup Export</button>
-      <button class="secondary" id="importBtn">Backup Import</button>
-      <input id="importFile" type="file" accept="application/json" class="hidden">
-    </div>
-  </section>
-  <section id="folders" class="card hidden">
-   <div class="topline"><strong>Song Folders</strong><span class="muted">Categories</span></div>
-   <div id="folderList" class="row"></div>
-   <div class="row" style="margin-top:12px"><input id="newFolder" placeholder="కొత్త Folder పేరు"><button id="addFolder">Add Folder</button></div>
-  </section>
-  <section id="members" class="card hidden">
-   <strong>Membership</strong>
-   <p class="muted">మీకు నచ్చిన పేరును నమోదు చేసి PINతో ప్రవేశించండి.</p>
-   <label>Membership Name</label><input id="memberName" placeholder="మీ పేరు">
-   <label style="display:block;margin-top:10px">Membership PIN</label><input id="memberPin" type="password" inputmode="numeric" placeholder="9866">
-   <button id="memberEnter" style="margin-top:12px">Enter Membership</button><p id="memberMessage" class="muted"></p>
-   <div id="memberArea" class="hidden"><p id="welcomeMember"></p><div id="memberSongs"></div></div>
-  </section>
+ <section id="home">
+  <div class="toolbar"><input id="search" type="search" placeholder="పాట పేరు లేదా నంబర్ వెతకండి…" aria-label="Search songs"><button class="secondary" id="clearFilter">తెలుగు పాటలు</button></div>
+  <div class="card"><div class="topline"><strong id="listHeading">పాటల జాబితా</strong><span class="muted" id="count"></span></div><div id="songList"></div></div>
+ </section>
+ <section id="detail" class="hidden">
+  <div class="row" style="margin-bottom:12px"><button class="secondary" id="backBtn">← పాటల జాబితా</button><button class="secondary" id="favoriteBtn">♡ Favorite</button></div>
+  <article class="card"><div class="topline"><span class="muted" id="songNumber"></span><span class="muted">OLIVALA MINISTRIES</span></div><h2 id="songTitle"></h2><div id="songEnglish" class="muted"></div><hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><div id="lyrics" class="lyrics"></div>
+   <div id="editActions" class="row hidden" style="margin-top:18px"><button id="editBtn">Edit</button><button class="danger" id="deleteBtn">Delete</button></div>
+  </article>
+ </section>
+ <section id="adminPanel" class="card hidden">
+  <div class="topline"><strong>Admin Dashboard</strong><button class="secondary" id="logoutBtn">Logout</button></div>
+  <p class="muted">పాటలు, folders, theme, logo నిర్వహణ. ఈ browser‌లోనే సేవ్ అవుతాయి.</p>
+  <button class="gold" id="addBtn">+ కొత్త పాట Add చేయండి</button>
+  <div class="row" style="margin-top:12px"><button class="secondary" id="membershipBtn">Membership – Song Edit / Update</button><button class="secondary" id="foldersBtn">Manage Folders</button></div>
+  <div id="membershipSection" class="card hidden"><div class="topline"><strong>Membership – పాటలు Edit / Update</strong><button class="secondary" id="closeMembership">Close</button></div><input id="membershipSearch" type="search" placeholder="పాట పేరు / నంబర్ వెతకండి"><div id="membershipList"></div></div>
+  <div class="row" style="margin-top:10px"><button class="secondary" id="themeBtn">Theme Settings</button><button class="secondary" id="logoBtn">Change Logo</button></div>
+  <div class="card" style="margin-top:12px"><div class="topline"><strong>Members</strong><span class="muted" id="memberCount">0</span></div><div id="adminMemberList"></div>
+   <hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
+   <div class="topline"><strong>Live View</strong><b id="liveVisitorCount">—</b></div>
+   <p class="muted" id="liveViewNote">Live visitor count కోసం Firebase Realtime Database కనెక్షన్ అవసరం.</p>
   </div>
- </div>
+  <div class="row" style="margin-top:10px"><button class="secondary" id="exportBtn">Backup Export</button><button class="secondary" id="importBtn">Backup Import</button><input id="importFile" type="file" accept="application/json" class="hidden"></div>
+ </section>
 </main>
 <footer>OLIVALA MINISTRIES · SONG BOOK</footer>
-
-<dialog id="loginDialog">
-  <h3>Admin Login</h3><p class="muted">Admin: J.K.JOSH</p>
-  <input id="pin" type="password" inputmode="numeric" placeholder="Admin PIN">
-  <div class="row" style="margin-top:14px"><button id="loginSubmit">Login</button><button class="secondary" id="loginCancel">Cancel</button></div>
-  <p id="loginError" class="muted"></p>
+<dialog id="loginDialog"><h3>Admin Login</h3><p class="muted">Admin పేరు మరియు PIN నమోదు చేయండి.</p><label class="field">Admin Name</label><input id="adminName" type="text" autocomplete="username" placeholder="Admin Name"><label class="field">Admin PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Admin PIN"><div class="row" style="margin-top:14px"><button id="loginSubmit">Login</button><button class="secondary" id="loginCancel">Cancel</button></div><p id="loginError" class="muted"></p><p class="muted">గమనిక: ఈ PIN browser code‌లో ఉంటుంది; ఇది server-side security కాదు.</p></dialog>
+<dialog id="membersDialog"><h3>Members</h3><p class="muted">మీ పేరు మరియు Membership PIN నమోదు చేయండి.</p>
+ <label class="field">మీ పేరు</label><input id="memberName" type="text" maxlength="60" placeholder="మీ పేరు">
+ <label class="field">Membership PIN</label><input id="memberPin" type="password" inputmode="numeric" maxlength="12" placeholder="PIN">
+ <div class="row" style="margin-top:14px"><button id="memberJoin">Join</button><button class="secondary" id="memberCancel">Cancel</button></div><p id="memberError" class="muted"></p>
 </dialog>
-<dialog id="songDialog">
-  <h3 id="formHeading">పాట చేర్చండి</h3>
-  <label>పాట పేరు</label><input id="formTitle" placeholder="పాట పేరు">
-  <label style="display:block;margin-top:12px">పాట వివరాలు (ప: / చ 1: / చ 2: / చ 3:)</label>
-  <textarea id="formLyrics" rows="11" placeholder="ప:&#10;...&#10;&#10;చ 1:&#10;..."></textarea>
-  <div class="row" style="margin-top:14px"><button id="saveSong">Save</button><button class="secondary" id="cancelSong">Cancel</button></div>
-  <p id="formError" class="muted"></p>
+<dialog id="songDialog"><h3 id="formHeading">పాట చేర్చండి</h3>
+ <label class="field">పాట నంబర్</label><input id="formNumber" type="number" min="1" placeholder="ఉదా: 1">
+ <label class="field">తెలుగు పాట పేరు</label><input id="formTitle" placeholder="తెలుగు పాట పేరు">
+ <label class="field">English Song Title</label><input id="formTitleEn" placeholder="Optional English title">
+ <label class="field">Folders (ఒకటి కంటే ఎక్కువ ఎంచుకోవచ్చు)</label><div id="formFolders" class="folderchecks"></div>
+ <label class="field">తెలుగు సాహిత్యం</label><textarea id="formLyrics" rows="7" placeholder="పల్లవి / చరణాలు..."></textarea>
+ <label class="field">English Lyrics (optional)</label><textarea id="formLyricsEn" rows="5" placeholder="English lyrics..."></textarea>
+ <div class="row" style="margin-top:14px"><button id="saveSong">Save</button><button class="secondary" id="cancelSong">Cancel</button></div><p id="formError" class="muted"></p>
 </dialog>
+<dialog id="foldersDialog"><h3>Manage Song Folders</h3><div class="row"><input id="newFolder" placeholder="కొత్త Folder పేరు"><button id="addFolder">Add</button></div><div id="folderManageList"></div><div style="margin-top:14px"><button class="secondary" id="closeFolders">Close</button></div></dialog>
+<dialog id="themeDialog"><h3>Theme Settings</h3><label class="field">Mode</label><select id="themeMode"><option value="light">Light</option><option value="dark">Dark</option></select><label class="field">Main Color</label><input id="themeMain" type="color" value="#145b45"><label class="field">Accent Color</label><input id="themeAccent" type="color" value="#c5a66a"><label class="field">Background Color</label><input id="themeBg" type="color" value="#f5f2e9"><div class="row" style="margin-top:14px"><button id="saveTheme">Save Theme</button><button class="secondary" id="closeTheme">Close</button></div></dialog>
+<dialog id="logoDialog"><h3>Church Logo</h3><p class="muted">మీ Church Logo image ఎంచుకోండి. ఈ browser‌లో సేవ్ అవుతుంది.</p><input id="logoFile" type="file" accept="image/*"><div class="row" style="margin-top:14px"><button id="saveLogo">Save Logo</button><button class="secondary" id="closeLogo">Close</button></div></dialog>
 <script>
-const KEY="olivala_songbook_v1";
-const seed=[{id:1,title:"నిన్ను నేను విడువనయ్య",lyrics:"",note:"పాట పూర్తి సాహిత్యం ఇంకా నమోదు చేయలేదు."}];
-let songs=load(),isAdmin=sessionStorage.getItem("olivala_admin")==="yes",currentId=null,editingId=null;
-const MEMBER_KEY="olivala_members_v1", FOLDER_KEY="olivala_folders_v1";
-let members=JSON.parse(localStorage.getItem(MEMBER_KEY)||"[]");
-let folders=JSON.parse(localStorage.getItem(FOLDER_KEY)||'["Sad","Christmas","Easter","Slow","Worship","Prayer","Praise"]');
-let activeMember="";
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||seed}catch{return seed}}
-function persist(){localStorage.setItem(KEY,JSON.stringify(songs))}
-function persistMembers(){localStorage.setItem(MEMBER_KEY,JSON.stringify(members));renderMembers()}
-function renderMembers(){const el=document.getElementById("adminMembers");if(el)el.innerHTML=members.length?members.map(m=>`<div>${esc(m.name)} <span class="muted">· ${esc(m.joined)}</span></div>`).join(""):"ఇంకా సభ్యులు లేరు."}
-function showPage(page){["home","detail","folders","members"].forEach(id=>document.getElementById(id)?.classList.add("hidden"));if(page==="adminPanel"){document.getElementById("home").classList.remove("hidden");document.getElementById("adminPanel").classList.toggle("hidden",!isAdmin)}else{document.getElementById(page)?.classList.remove("hidden");document.getElementById("adminPanel").classList.add("hidden")}document.querySelectorAll(".sidebar button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));}
-function renderFolders(){document.getElementById("folderList").innerHTML=folders.map(f=>`<button class="secondary">${esc(f)}</button>`).join("")}
-document.querySelectorAll(".sidebar button").forEach(b=>b.onclick=()=>{const p=b.dataset.page;if(p==="adminPanel"&&!isAdmin){document.getElementById("loginDialog").showModal();return}showPage(p);if(p==="adminPanel"){document.getElementById("adminPanel").classList.remove("hidden");renderMembers()}});
-document.getElementById("addFolder").onclick=()=>{if(!isAdmin){alert("Admin Login అవసరం.");return}const f=document.getElementById("newFolder").value.trim();if(f&&!folders.includes(f)){folders.push(f);localStorage.setItem(FOLDER_KEY,JSON.stringify(folders));renderFolders();document.getElementById("newFolder").value=""}};
-document.getElementById("memberEnter").onclick=()=>{const name=document.getElementById("memberName").value.trim(),pin=document.getElementById("memberPin").value;if(!name){document.getElementById("memberMessage").textContent="పేరు నమోదు చేయండి.";return}if(pin!=="9866"){document.getElementById("memberMessage").textContent="PIN సరైంది కాదు.";return}activeMember=name;if(!members.some(m=>m.name.toLowerCase()===name.toLowerCase())){members.push({name,joined:new Date().toLocaleString()});persistMembers()}document.getElementById("memberMessage").textContent="Membership ప్రవేశం విజయవంతం.";document.getElementById("memberArea").classList.remove("hidden");document.getElementById("welcomeMember").textContent="స్వాగతం, "+name;document.getElementById("memberSongs").innerHTML=songs.map(s=>`<div class="song"><strong>${esc(s.title)}</strong></div>`).join("")};
-
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const KEY="olivala_songbook_v1",EXTRA="olivala_songbook_extra_v2";
+const defaults=["Sad","Christmas","Easter","Slow","Worship","Prayer","Praise"];
+const seed=[{id:1,title:"నిన్ను నేను విడువనయ్య",lyrics:"",note:"పాట పూర్తి సాహిత్యం ఇంకా నమోదు చేయలేదు.",folder:"Worship"}];
+function loadSongs(){try{const v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:seed}catch{return seed}}
+function loadExtra(){try{return JSON.parse(localStorage.getItem(EXTRA))||{}}catch{return {}}}
+let extra=loadExtra(),songs=loadSongs(),folders=extra.folders||defaults.slice(),favorites=extra.favorites||[],settings=extra.settings||{},logoData=extra.logo||"",members=extra.members||[],isAdmin=localStorage.getItem("olivala_admin_session")==="J.K.JOSH",currentId=null,editingId=null,activeView="telugu",activeFolder="";
+songs=songs.map(s=>({...s,folders:Array.isArray(s.folders)?s.folders:(s.folder?[s.folder]:["Worship"])}));
+function persist(){localStorage.setItem(KEY,JSON.stringify(songs));localStorage.setItem(EXTRA,JSON.stringify({folders,favorites,settings,logo:logoData,members}))}
+function renderAdminMembers(){
+ const list=document.getElementById("adminMemberList");
+ document.getElementById("memberCount").textContent=members.length+" members";
+ list.innerHTML=members.length?members.map((m,i)=>`<div class="membership-row"><span><b>${esc(m.name)}</b><div class="muted">${esc(m.joined||"")}</div></span><button class="danger" data-member-remove="${i}" style="flex:0 0 auto">Remove</button></div>`).join(""):'<p class="muted">ఇంకా Members ఎవరూ Join కాలేదు.</p>';
+ list.querySelectorAll("[data-member-remove]").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.memberRemove);if(confirm(members[i].name+" సభ్యత్వాన్ని తొలగించాలా?")){members.splice(i,1);persist();renderAdminMembers()}});
+}
+function refreshLocalLiveView(){
+ // This is a same-browser tab count only; cross-device live visitors require Firebase.
+ const now=Date.now(),key="olivala_live_tabs",tab=sessionStorage.getItem("olivala_tab_id")||("t"+Math.random().toString(36).slice(2));
+ sessionStorage.setItem("olivala_tab_id",tab);
+ let tabs={};try{tabs=JSON.parse(localStorage.getItem(key)||"{}")}catch{}
+ tabs[tab]=now;Object.keys(tabs).forEach(k=>{if(now-tabs[k]>45000)delete tabs[k]});
+ localStorage.setItem(key,JSON.stringify(tabs));
+ document.getElementById("liveVisitorCount").textContent=Object.keys(tabs).length;
+ document.getElementById("liveViewNote").textContent="ఈ browser‌లో తెరిచి ఉన్న tabs మాత్రమే. అందరి visitors‌ను live‌గా చూడటానికి Firebase కనెక్షన్ అవసరం.";
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function isEnglish(){return activeView==="english"||(activeView!=="telugu"&&settings.language==="en")}
+function songName(s){return isEnglish()?(s.titleEn||s.title||""):s.title}
+function applyTheme(){let dark=settings.mode==="dark";document.documentElement.style.setProperty("--navy",settings.main||"#145b45");document.documentElement.style.setProperty("--blue",settings.main||"#1d7658");document.documentElement.style.setProperty("--gold",settings.accent||"#c5a66a");document.documentElement.style.setProperty("--bg",settings.bg||(dark?"#101827":"#f5f2e9"));document.documentElement.style.setProperty("--ink",dark?"#edf2f8":"#20352d");document.documentElement.style.setProperty("--surface",dark?"#1c293a":"#fffdf7");document.documentElement.style.setProperty("--line",dark?"#34445a":"#dce3d9");document.documentElement.style.setProperty("--muted",dark?"#aab8ca":"#68776e")}
+function setLogo(){["headerLogo","sideLogo"].forEach(id=>{let el=document.getElementById(id);if(logoData){el.textContent="";el.style.backgroundImage=`url("${logoData}")`;el.style.backgroundSize="cover";el.style.backgroundPosition="center";el.style.border="0"}else{el.style.backgroundImage="";el.textContent="♫";el.style.border="2px solid var(--gold)"}})}
+function showDrawer(open){document.getElementById("sidebar").classList.toggle("open",open);document.getElementById("drawerShade").classList.toggle("hidden",!open)}
+function renderFolders(){document.getElementById("folderNav").innerHTML=folders.map(f=>`<button class="navitem ${activeView==="folder"&&activeFolder===f?"active":""}" data-folder="${esc(f)}">▸　${esc(f)}</button>`).join("");document.querySelectorAll("[data-folder]").forEach(b=>b.onclick=()=>{activeView="folder";activeFolder=b.dataset.folder;home();showDrawer(false)})}
+function addFolderPrompt(){if(!isAdmin){showDrawer(false);document.getElementById("loginDialog").showModal();return}let f=prompt("కొత్త Folder పేరు");if(!f||!f.trim())return;f=f.trim();if(folders.some(x=>x.toLowerCase()===f.toLowerCase())){alert("ఈ Folder ఇప్పటికే ఉంది.");return}folders.push(f);persist();renderFolders();renderFolderManager()}
 function renderList(){
  const q=document.getElementById("search").value.trim().toLowerCase();
- const filtered=songs.filter(s=>(s.title+" "+s.id).toLowerCase().includes(q));
- document.getElementById("count").textContent=`${filtered.length} పాటలు`;
- document.getElementById("songList").innerHTML=filtered.length?filtered.map(s=>`<button class="song" data-id="${s.id}"><span><span class="num">${s.id}</span>　<strong>${esc(s.title)}</strong></span><span>›</span></button>`).join(""):'<p class="muted">పాటలు కనిపించలేదు.</p>';
- document.querySelectorAll(".song").forEach(b=>b.onclick=()=>openSong(Number(b.dataset.id)));
+ let filtered=songs.filter(s=>{let match=(String(s.title||"")+" "+String(s.titleEn||"")+" "+s.id).toLowerCase().includes(q);if(activeView==="favorites")return match&&favorites.includes(s.id);if(activeView==="folder")return match&&(s.folders||[]).includes(activeFolder);if(activeView==="english")return match&&Boolean((s.titleEn||"").trim()||(s.lyricsEn||"").trim());if(activeView==="telugu")return match&&Boolean((s.title||"").trim()||(s.lyrics||"").trim());return match});
+ document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===activeView));
+ document.getElementById("count").textContent=`${filtered.length} ${isEnglish()?"songs":"పాటలు"}`;
+ document.getElementById("listHeading").textContent=activeView==="favorites"?"Favorites":activeView==="folder"?activeFolder:activeView==="english"?"English Songs":activeView==="telugu"?"తెలుగు పాటలు":isEnglish()?"Songs":"పాటల జాబితా";
+ document.getElementById("songList").innerHTML=filtered.length?filtered.map(s=>`<button class="song" data-id="${s.id}"><span><span class="num">${s.id}</span><strong>${esc(songName(s))}</strong><div class="muted" style="margin:5px 0 0 44px">${esc((s.folders||[]).join(", "))}</div></span><span>${favorites.includes(s.id)?"♥":"♡"}　›</span></button>`).join(""):'<p class="muted">పాటలు కనిపించలేదు.</p>';
+ document.querySelectorAll(".song").forEach(b=>b.onclick=()=>openSong(Number(b.dataset.id)))
 }
-function openSong(id){
- currentId=id;const s=songs.find(x=>x.id===id);if(!s)return;
- document.getElementById("home").classList.add("hidden");document.getElementById("adminPanel").classList.add("hidden");document.getElementById("detail").classList.remove("hidden");
- document.getElementById("songNumber").textContent="పాట నం. "+s.id;document.getElementById("songTitle").textContent=s.title;
- document.getElementById("lyrics").textContent=s.lyrics||s.note||"పాట సాహిత్యం త్వరలో చేర్చబడుతుంది.";
- document.getElementById("editActions").classList.toggle("hidden",!isAdmin);
-}
-function home(){document.getElementById("detail").classList.add("hidden");document.getElementById("home").classList.remove("hidden");if(isAdmin)document.getElementById("adminPanel").classList.remove("hidden");renderList()}
-document.getElementById("search").addEventListener("input",renderList);
-document.getElementById("backBtn").onclick=home;
+function openSong(id){currentId=id;let s=songs.find(x=>Number(x.id)===Number(id));if(!s)return;document.getElementById("home").classList.add("hidden");document.getElementById("adminPanel").classList.add("hidden");document.getElementById("detail").classList.remove("hidden");document.getElementById("songNumber").textContent=(isEnglish()?"Song No. ":"పాట నం. ")+s.id;document.getElementById("songTitle").textContent=songName(s);document.getElementById("songEnglish").textContent=isEnglish()?s.title||"":s.titleEn||"";document.getElementById("lyrics").textContent=(isEnglish()?(s.lyricsEn||s.lyrics):(s.lyrics||s.lyricsEn))||s.note||"పాట సాహిత్యం త్వరలో చేర్చబడుతుంది.";document.getElementById("favoriteBtn").textContent=favorites.includes(id)?"♥ Favorite":"♡ Favorite";document.getElementById("editActions").classList.toggle("hidden",!isAdmin);document.getElementById("deleteBtn").textContent=activeView==="folder"?"ఈ Folder నుంచి తొలగించు":"Delete Song"}
+function home(){document.getElementById("detail").classList.add("hidden");document.getElementById("home").classList.remove("hidden");document.getElementById("adminPanel").classList.toggle("hidden",!isAdmin);renderList();if(isAdmin){renderMembership();renderAdminMembers();refreshLocalLiveView()}}
+function showForm(id=null){editingId=id;let s=songs.find(x=>Number(x.id)===Number(id));document.getElementById("formHeading").textContent=s?"పాట మార్చండి":"కొత్త పాట చేర్చండి";document.getElementById("formNumber").value=s?.id||Math.max(0,...songs.map(x=>Number(x.id)||0))+1;document.getElementById("formTitle").value=s?.title||"";document.getElementById("formTitleEn").value=s?.titleEn||"";document.getElementById("formLyrics").value=s?.lyrics||"";document.getElementById("formLyricsEn").value=s?.lyricsEn||"";let selected=s?(s.folders||[]):(activeView==="folder"?[activeFolder]:[folders[0]||"Worship"]);document.getElementById("formFolders").innerHTML=folders.map(f=>`<label><input type="checkbox" name="songFolder" value="${esc(f)}" ${selected.includes(f)?"checked":""}> ${esc(f)}</label>`).join("");document.getElementById("formError").textContent="";document.getElementById("songDialog").showModal()}
+function renderFolderManager(){document.getElementById("folderManageList").innerHTML=folders.map(f=>`<div class="row" style="align-items:center;margin-top:9px"><span>${esc(f)}</span><button class="secondary" data-rename="${esc(f)}">Rename</button><button class="danger" data-remove="${esc(f)}">Delete</button></div>`).join("");document.querySelectorAll("[data-rename]").forEach(b=>b.onclick=()=>{let old=b.dataset.rename,n=prompt("కొత్త Folder పేరు",old);if(n&&n.trim()&&n.trim()!==old&&!folders.some(f=>f.toLowerCase()===n.trim().toLowerCase())){folders=folders.map(x=>x===old?n.trim():x);songs.forEach(s=>{s.folders=(s.folders||[]).map(x=>x===old?n.trim():x)});if(activeFolder===old)activeFolder=n.trim();persist();renderFolderManager();renderFolders();renderList()}});document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{let f=b.dataset.remove;if(folders.length<2){alert("కనీసం ఒక Folder ఉండాలి.");return}if(confirm(f+" folder తొలగించాలా? ఆ Folder మాత్రమే తొలగుతుంది; పాటలు ఇతర Folders‌లో ఉంటాయి.")){songs.forEach(s=>{s.folders=(s.folders||[]).filter(x=>x!==f);if(!s.folders.length)s.folders=[folders.find(x=>x!==f)]});folders=folders.filter(x=>x!==f);if(activeFolder===f){activeView="telugu";activeFolder=""}persist();renderFolderManager();renderFolders();renderList()}})}
+function renderMembership(){let q=(document.getElementById("membershipSearch").value||"").trim().toLowerCase();let arr=songs.filter(s=>(String(s.id)+" "+(s.title||"")+" "+(s.titleEn||"")).toLowerCase().includes(q));document.getElementById("membershipList").innerHTML=arr.length?arr.map(s=>`<div class="membership-row"><span><b>${s.id}.</b> ${esc(s.title||s.titleEn||"పేరు లేదు")}</span><button class="secondary" data-edit-song="${s.id}">Edit / Update</button></div>`).join(""):'<p class="muted">పాటలు లేవు.</p>';document.querySelectorAll("[data-edit-song]").forEach(b=>b.onclick=()=>showForm(Number(b.dataset.editSong)))}
+document.getElementById("menuBtn").onclick=()=>showDrawer(true);document.getElementById("drawerShade").onclick=()=>showDrawer(false);
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{activeView=b.dataset.view;activeFolder="";home();showDrawer(false)});
+document.getElementById("languageBtn").onclick=()=>{settings.language=(settings.language==="en"?"te":"en");activeView=settings.language==="en"?"english":"telugu";persist();home()};
+document.getElementById("sideLogin").onclick=()=>{showDrawer(false);document.getElementById("loginDialog").showModal()};document.getElementById("sidebarAddFolder").onclick=addFolderPrompt;
 document.getElementById("adminBtn").onclick=()=>document.getElementById("loginDialog").showModal();
+document.getElementById("sideMembers").onclick=()=>{showDrawer(false);document.getElementById("memberName").value="";document.getElementById("memberPin").value="";document.getElementById("memberError").textContent="";document.getElementById("membersDialog").showModal()};
+document.getElementById("memberCancel").onclick=()=>document.getElementById("membersDialog").close();
+document.getElementById("memberJoin").onclick=()=>{const name=document.getElementById("memberName").value.trim(),pin=document.getElementById("memberPin").value;if(!name){document.getElementById("memberError").textContent="మీ పేరు నమోదు చేయండి.";return}if(pin!=="9866"){document.getElementById("memberError").textContent="Membership PIN సరైంది కాదు.";return}const existing=members.find(m=>m.name.toLowerCase()===name.toLowerCase());if(!existing)members.push({name,joined:new Date().toLocaleString()});persist();document.getElementById("membersDialog").close();alert("Membership విజయవంతంగా నమోదు అయింది. స్వాగతం "+name+"!");if(isAdmin)renderAdminMembers()};
 document.getElementById("loginCancel").onclick=()=>document.getElementById("loginDialog").close();
-document.getElementById("loginSubmit").onclick=()=>{if(document.getElementById("pin").value==="4546"){isAdmin=true;sessionStorage.setItem("olivala_admin","yes");document.getElementById("loginDialog").close();document.getElementById("adminPanel").classList.remove("hidden");document.getElementById("adminBtn").textContent="Admin Active";if(currentId)openSong(currentId)}else document.getElementById("loginError").textContent="PIN సరైంది కాదు."};
-document.getElementById("logoutBtn").onclick=()=>{isAdmin=false;sessionStorage.removeItem("olivala_admin");document.getElementById("adminPanel").classList.add("hidden");document.getElementById("editActions").classList.add("hidden");document.getElementById("adminBtn").textContent="Admin Login";home()};
-function showForm(id=null){editingId=id;const s=songs.find(x=>x.id===id);document.getElementById("formHeading").textContent=s?"పాట మార్చండి":"కొత్త పాట చేర్చండి";document.getElementById("formTitle").value=s?.title||"";document.getElementById("formLyrics").value=s?.lyrics||"";document.getElementById("formError").textContent="";document.getElementById("songDialog").showModal()}
-document.getElementById("addBtn").onclick=()=>showForm();
-document.getElementById("editBtn").onclick=()=>showForm(currentId);
-document.getElementById("cancelSong").onclick=()=>document.getElementById("songDialog").close();
-document.getElementById("saveSong").onclick=()=>{
- const title=document.getElementById("formTitle").value.trim(),lyrics=document.getElementById("formLyrics").value.trim();
- if(!title){document.getElementById("formError").textContent="పాట పేరు నమోదు చేయండి.";return}
- if(editingId){const s=songs.find(x=>x.id===editingId);s.title=title;s.lyrics=lyrics;currentId=editingId}
- else{const id=Math.max(0,...songs.map(s=>s.id))+1;songs.push({id,title,lyrics});currentId=id}
- persist();document.getElementById("songDialog").close();renderList();openSong(currentId);
-};
-document.getElementById("deleteBtn").onclick=()=>{const s=songs.find(x=>x.id===currentId);if(s&&confirm(`“${s.title}” పాటను తొలగించాలా?`)){songs=songs.filter(x=>x.id!==currentId);persist();currentId=null;home()}};
-document.getElementById("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(songs,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="olivala-songbook-backup.json";a.click();URL.revokeObjectURL(a.href)};
-document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();
-document.getElementById("importFile").onchange=async e=>{try{const data=JSON.parse(await e.target.files[0].text());if(!Array.isArray(data))throw Error();songs=data;persist();renderList();alert("Backup import అయింది.")}catch{alert("Backup file సరైంది కాదు.")}};
-renderList();
+document.getElementById("loginSubmit").onclick=()=>{let name=document.getElementById("adminName").value.trim(),pin=document.getElementById("pin").value;if(name==="J.K.JOSH"&&pin==="4546"){isAdmin=true;localStorage.setItem("olivala_admin_session","J.K.JOSH");document.getElementById("loginError").textContent="";document.getElementById("loginDialog").close();document.getElementById("adminBtn").textContent="Admin";home();if(currentId)openSong(currentId)}else document.getElementById("loginError").textContent="Admin పేరు లేదా PIN సరైంది కాదు."};
+document.getElementById("logoutBtn").onclick=()=>{isAdmin=false;localStorage.removeItem("olivala_admin_session");document.getElementById("adminBtn").textContent="Login";document.getElementById("membershipSection").classList.add("hidden");home()};
+document.getElementById("search").oninput=renderList;document.getElementById("clearFilter").onclick=()=>{activeView="telugu";activeFolder="";document.getElementById("search").value="";home()};
+document.getElementById("backBtn").onclick=home;
+document.getElementById("favoriteBtn").onclick=()=>{if(currentId===null)return;favorites=favorites.includes(currentId)?favorites.filter(x=>x!==currentId):[...favorites,currentId];persist();openSong(currentId)};
+document.getElementById("addBtn").onclick=()=>showForm();document.getElementById("editBtn").onclick=()=>showForm(currentId);document.getElementById("cancelSong").onclick=()=>document.getElementById("songDialog").close();
+document.getElementById("saveSong").onclick=()=>{let id=Number(document.getElementById("formNumber").value),title=document.getElementById("formTitle").value.trim(),titleEn=document.getElementById("formTitleEn").value.trim(),lyrics=document.getElementById("formLyrics").value.trim(),lyricsEn=document.getElementById("formLyricsEn").value.trim(),songFolders=[...document.querySelectorAll('input[name="songFolder"]:checked')].map(x=>x.value);if(!id||!title){document.getElementById("formError").textContent="పాట నంబర్, తెలుగు పాట పేరు నమోదు చేయండి.";return}if(!songFolders.length){document.getElementById("formError").textContent="కనీసం ఒక Folder ఎంచుకోండి.";return}if(songs.some(s=>Number(s.id)===id&&Number(s.id)!==Number(editingId))){document.getElementById("formError").textContent="ఈ పాట నంబర్ ఇప్పటికే ఉంది.";return}if(editingId!==null){let s=songs.find(x=>Number(x.id)===Number(editingId));if(!s)return;Object.assign(s,{id,title,titleEn,lyrics,lyricsEn,folders:songFolders});currentId=id}else{songs.push({id,title,titleEn,lyrics,lyricsEn,folders:songFolders});currentId=id}persist();document.getElementById("songDialog").close();renderList();renderMembership();openSong(currentId)};
+document.getElementById("deleteBtn").onclick=()=>{let s=songs.find(x=>Number(x.id)===Number(currentId));if(!s)return;if(activeView==="folder"){if(!confirm("“"+s.title+"” పాటను "+activeFolder+" Folder నుంచి మాత్రమే తొలగించాలా? ఇతర Folders‌లో పాట అలాగే ఉంటుంది."))return;s.folders=(s.folders||[]).filter(f=>f!==activeFolder);persist();currentId=null;home()}else if(confirm("“"+s.title+"” పాటను అన్ని Folders నుంచి పూర్తిగా తొలగించాలా?")){songs=songs.filter(x=>Number(x.id)!==Number(currentId));favorites=favorites.filter(x=>Number(x)!==Number(currentId));persist();currentId=null;home()}};
+document.getElementById("foldersBtn").onclick=()=>{renderFolderManager();document.getElementById("foldersDialog").showModal()};document.getElementById("closeFolders").onclick=()=>document.getElementById("foldersDialog").close();
+document.getElementById("addFolder").onclick=()=>{let f=document.getElementById("newFolder").value.trim();if(!f)return;if(folders.some(x=>x.toLowerCase()===f.toLowerCase())){alert("ఈ Folder ఇప్పటికే ఉంది.");return}folders.push(f);document.getElementById("newFolder").value="";persist();renderFolderManager();renderFolders()};
+document.getElementById("membershipBtn").onclick=()=>{document.getElementById("membershipSection").classList.remove("hidden");renderMembership()};document.getElementById("closeMembership").onclick=()=>document.getElementById("membershipSection").classList.add("hidden");document.getElementById("membershipSearch").oninput=renderMembership;
+document.getElementById("themeBtn").onclick=()=>{document.getElementById("themeMode").value=settings.mode||"light";document.getElementById("themeMain").value=settings.main||"#145b45";document.getElementById("themeAccent").value=settings.accent||"#c5a66a";document.getElementById("themeBg").value=settings.bg||"#f5f2e9";document.getElementById("themeDialog").showModal()};document.getElementById("closeTheme").onclick=()=>document.getElementById("themeDialog").close();document.getElementById("saveTheme").onclick=()=>{Object.assign(settings,{mode:document.getElementById("themeMode").value,main:document.getElementById("themeMain").value,accent:document.getElementById("themeAccent").value,bg:document.getElementById("themeBg").value});persist();applyTheme();document.getElementById("themeDialog").close()};
+document.getElementById("logoBtn").onclick=()=>document.getElementById("logoDialog").showModal();document.getElementById("closeLogo").onclick=()=>document.getElementById("logoDialog").close();document.getElementById("saveLogo").onclick=()=>{let f=document.getElementById("logoFile").files[0];if(!f){alert("ముందుగా Logo image ఎంచుకోండి.");return}if(f.size>1500000){alert("1.5 MB కంటే చిన్న Logo image ఎంచుకోండి.");return}let r=new FileReader();r.onload=()=>{logoData=r.result;persist();setLogo();document.getElementById("logoDialog").close()};r.readAsDataURL(f)};
+document.getElementById("exportBtn").onclick=()=>{let data={songs,folders,favorites,settings,logo:logoData,members};let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="olivala-songbook-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();document.getElementById("importFile").onchange=async e=>{try{let file=e.target.files[0];if(!file)return;let d=JSON.parse(await file.text());if(Array.isArray(d)){songs=d.map(s=>({...s,folders:s.folders||(s.folder?[s.folder]:["Worship"])}))}else if(Array.isArray(d.songs)){songs=d.songs.map(s=>({...s,folders:s.folders||(s.folder?[s.folder]:["Worship"])}));folders=d.folders||folders;favorites=d.favorites||[];settings=d.settings||{};logoData=d.logo||"";members=Array.isArray(d.members)?d.members:[]}else throw Error();persist();applyTheme();setLogo();renderFolders();home();alert("Backup import అయింది.")}catch{alert("Backup file సరైంది కాదు.")}finally{e.target.value=""}};
+applyTheme();setLogo();renderFolders();if(isAdmin){document.getElementById("adminBtn").textContent="Admin";home()}else renderList();refreshLocalLiveView();window.addEventListener("storage",e=>{if(e.key==="olivala_live_tabs")refreshLocalLiveView()});setInterval(refreshLocalLiveView,15000);
 </script>
 </body></html>
