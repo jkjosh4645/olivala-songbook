@@ -116,7 +116,21 @@ let cloudWriteQueue = Promise.resolve();
 
 function normalizeCloudSong(doc) {
   const data = doc.data() || {};
-  return {...data, id: Number(data.id ?? doc.id), folders: Array.isArray(data.folders) ? data.folders : (data.folder ? [data.folder] : ["Worship"])};
+  const dataId = Number(data.id);
+  const docId = Number(doc.id);
+  const id = Number.isSafeInteger(dataId) && dataId > 0 ? dataId : docId;
+  if (!Number.isSafeInteger(id) || id <= 0) return null;
+  return {...data, id, folders: Array.isArray(data.folders) ? data.folders : (data.folder ? [data.folder] : ["Worship"])};
+}
+async function removeInvalidCloudSongs() {
+  if (firebaseAuth.currentUser?.uid !== ADMIN_UID || !cloudInvalidDocIds.size) return;
+  const ids = [...cloudInvalidDocIds];
+  for (let i = 0; i < ids.length; i += 450) {
+    const batch = firebase.firestore().batch();
+    ids.slice(i, i + 450).forEach(docId => batch.delete(songCloud.doc(docId)));
+    await batch.commit();
+  }
+  cloudInvalidDocIds.clear();
 }
 function refreshAfterCloudChange() {
   if (!document.getElementById("detail").classList.contains("hidden") && currentId !== null) {
@@ -140,13 +154,20 @@ async function migrateLocalSongsToCloud() {
 function startCloudListener() {
   if (cloudListenerStarted) return;
   cloudListenerStarted = true;
-  songCloud.onSnapshot(snapshot => {
-    const latest = snapshot.docs.map(normalizeCloudSong);
+  songCloud.onSnapshot(async snapshot => {
+    const latest = [];
+    cloudInvalidDocIds = new Set();
+    snapshot.docs.forEach(doc => {
+      const song = normalizeCloudSong(doc);
+      if (song) latest.push(song);
+      else cloudInvalidDocIds.add(doc.id);
+    });
+    latest.sort((a, b) => a.id - b.id);
     cloudSongIds = new Set(latest.map(song => String(song.id)));
+    cloudSnapshotWasEmpty = snapshot.empty;
     cloudReady = true;
     if (snapshot.empty) {
       if (!cloudSnapshotReady) {
-        // Keep this browser's existing songs temporarily so the verified Admin can migrate them.
         if (!localStorage.getItem(KEY)) songs = [];
       } else {
         songs = [];
@@ -158,6 +179,10 @@ function startCloudListener() {
     }
     cloudSnapshotReady = true;
     refreshAfterCloudChange();
+    if (firebaseAuth.currentUser?.uid === ADMIN_UID) {
+      try { await removeInvalidCloudSongs(); }
+      catch (error) { console.error("Invalid Firebase song cleanup failed:", error); alert("NaN పాటల రికార్డులను తొలగించలేకపోయాం: " + error.message); }
+    }
     if (snapshot.empty && firebaseAuth.currentUser?.uid === ADMIN_UID) migrateLocalSongsToCloud();
   }, error => {
     console.error("Firestore live sync error:", error);
@@ -233,7 +258,7 @@ function renderFolders(){document.getElementById("folderNav").innerHTML=folders.
 function addFolderPrompt(){if(!isAdmin){showDrawer(false);document.getElementById("loginDialog").showModal();return}let f=prompt("కొత్త Folder పేరు");if(!f||!f.trim())return;f=f.trim();if(folders.some(x=>x.toLowerCase()===f.toLowerCase())){alert("ఈ Folder ఇప్పటికే ఉంది.");return}folders.push(f);persist();renderFolders();renderFolderManager()}
 function renderList(){
  const q=document.getElementById("search").value.trim().toLowerCase();
- let filtered=songs.filter(s=>{let match=(String(s.title||"")+" "+String(s.titleEn||"")+" "+s.id).toLowerCase().includes(q);if(activeView==="favorites")return match&&favorites.includes(s.id);if(activeView==="folder")return match&&(s.folders||[]).includes(activeFolder);if(activeView==="english")return match&&Boolean((s.titleEn||"").trim()||(s.lyricsEn||"").trim());if(activeView==="telugu")return match&&Boolean((s.title||"").trim()||(s.lyrics||"").trim());return match});
+ let filtered=songs.filter(s=>{let match=(String(s.title||"")+" "+String(s.titleEn||"")+" "+s.id).toLowerCase().includes(q);if(activeView==="favorites")return match&&favorites.includes(s.id);if(activeView==="folder")return match&&(s.folders||[]).includes(activeFolder);if(activeView==="english")return match&&Boolean((s.titleEn||"").trim()||(s.lyricsEn||"").trim());if(activeView==="telugu")return match&&Boolean((s.title||"").trim()||(s.lyrics||"").trim());return match}).sort((a,b)=>Number(a.id)-Number(b.id));
  document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===activeView));
  document.getElementById("count").textContent=`${filtered.length} ${isEnglish()?"songs":"పాటలు"}`;
  document.getElementById("listHeading").textContent=activeView==="favorites"?"Favorites":activeView==="folder"?activeFolder:activeView==="english"?"English Songs":activeView==="telugu"?"తెలుగు పాటలు":isEnglish()?"Songs":"పాటల జాబితా";
@@ -254,7 +279,7 @@ document.getElementById("sideMembers").onclick=()=>{showDrawer(false);document.g
 document.getElementById("memberCancel").onclick=()=>document.getElementById("membersDialog").close();
 document.getElementById("memberJoin").onclick=()=>{const name=document.getElementById("memberName").value.trim(),pin=document.getElementById("memberPin").value;if(!name){document.getElementById("memberError").textContent="మీ పేరు నమోదు చేయండి.";return}if(pin!=="9866"){document.getElementById("memberError").textContent="Membership PIN సరైంది కాదు.";return}const existing=members.find(m=>m.name.toLowerCase()===name.toLowerCase());if(!existing)members.push({name,joined:new Date().toLocaleString()});persist();document.getElementById("membersDialog").close();alert("Membership విజయవంతంగా నమోదు అయింది. స్వాగతం "+name+"!");if(isAdmin)renderAdminMembers()};
 document.getElementById("loginCancel").onclick=()=>document.getElementById("loginDialog").close();
-document.getElementById("loginSubmit").onclick=async()=>{const name=document.getElementById("adminName").value.trim(),pin=document.getElementById("pin").value,password=document.getElementById("firebasePassword").value,err=document.getElementById("loginError");if(name!=="J.K.JOSH"||pin!=="4546"){err.textContent="Admin పేరు లేదా PIN సరైంది కాదు.";return}if(!password){err.textContent="Firebase Password నమోదు చేయండి.";return}const btn=document.getElementById("loginSubmit");btn.disabled=true;err.textContent="Firebaseలో Sign in అవుతోంది…";try{const credential=await firebaseAuth.signInWithEmailAndPassword(ADMIN_EMAIL,password);if(credential.user.uid!==ADMIN_UID){await firebaseAuth.signOut();throw new Error("ఈ Email‌కు సంబంధించిన Firebase UID Firestore Rules‌లో ఉన్న Admin UID‌తో సరిపోలడం లేదు.")}isAdmin=true;localStorage.setItem("olivala_admin_session","J.K.JOSH");err.textContent="";document.getElementById("firebasePassword").value="";document.getElementById("loginDialog").close();document.getElementById("adminBtn").textContent="Admin";if(cloudSnapshotReady&&cloudSnapshotWasEmpty)await migrateLocalSongsToCloud();home();if(currentId!==null)openSong(currentId)}catch(error){console.error("Admin Firebase sign-in failed:",error);err.textContent="Firebase Login విఫలమైంది: "+(error.code||error.message)+". Email/Password Authentication Enabled ఉందో చూడండి."}finally{btn.disabled=false}};
+document.getElementById("loginSubmit").onclick=async()=>{const name=document.getElementById("adminName").value.trim(),pin=document.getElementById("pin").value,password=document.getElementById("firebasePassword").value,err=document.getElementById("loginError");if(name!=="J.K.JOSH"||pin!=="4546"){err.textContent="Admin పేరు లేదా PIN సరైంది కాదు.";return}if(!password){err.textContent="Firebase Password నమోదు చేయండి.";return}const btn=document.getElementById("loginSubmit");btn.disabled=true;err.textContent="Firebaseలో Sign in అవుతోంది…";try{const credential=await firebaseAuth.signInWithEmailAndPassword(ADMIN_EMAIL,password);if(credential.user.uid!==ADMIN_UID){await firebaseAuth.signOut();throw new Error("ఈ Email‌కు సంబంధించిన Firebase UID Firestore Rules‌లో ఉన్న Admin UID‌తో సరిపోలడం లేదు.")}isAdmin=true;localStorage.setItem("olivala_admin_session","J.K.JOSH");err.textContent="";document.getElementById("firebasePassword").value="";document.getElementById("loginDialog").close();document.getElementById("adminBtn").textContent="Admin";if(cloudSnapshotReady&&cloudSnapshotWasEmpty)await migrateLocalSongsToCloud();else if(cloudInvalidDocIds.size)await removeInvalidCloudSongs();home();if(currentId!==null)openSong(currentId)}catch(error){console.error("Admin Firebase sign-in failed:",error);err.textContent="Firebase Login విఫలమైంది: "+(error.code||error.message)+". Email/Password Authentication Enabled ఉందో చూడండి."}finally{btn.disabled=false}};
 document.getElementById("logoutBtn").onclick=async()=>{isAdmin=false;localStorage.removeItem("olivala_admin_session");await firebaseAuth.signOut();document.getElementById("adminBtn").textContent="Login";document.getElementById("membershipSection").classList.add("hidden");home()};
 document.getElementById("search").oninput=renderList;document.getElementById("clearFilter").onclick=()=>{activeView="telugu";activeFolder="";document.getElementById("search").value="";home()};
 document.getElementById("backBtn").onclick=home;
@@ -268,7 +293,7 @@ document.getElementById("membershipBtn").onclick=()=>{document.getElementById("m
 document.getElementById("themeBtn").onclick=()=>{document.getElementById("themeMode").value=settings.mode||"light";document.getElementById("themeMain").value=settings.main||"#145b45";document.getElementById("themeAccent").value=settings.accent||"#c5a66a";document.getElementById("themeBg").value=settings.bg||"#f5f2e9";document.getElementById("backgroundFile").value="";document.getElementById("themeDialog").showModal()};document.getElementById("closeTheme").onclick=()=>document.getElementById("themeDialog").close();document.getElementById("saveTheme").onclick=()=>{Object.assign(settings,{mode:document.getElementById("themeMode").value,main:document.getElementById("themeMain").value,accent:document.getElementById("themeAccent").value,bg:document.getElementById("themeBg").value});const file=document.getElementById("backgroundFile").files[0];if(file){if(!file.type.startsWith("image/")||file.size>1000000){alert("1 MB లోపు image ఎంచుకోండి.");return}const reader=new FileReader();reader.onload=()=>{settings.backgroundImage=reader.result;persist();applyTheme();document.getElementById("themeDialog").close()};reader.readAsDataURL(file)}else{persist();applyTheme();document.getElementById("themeDialog").close()}};document.getElementById("clearBackground").onclick=()=>{settings.backgroundImage="";persist();applyTheme();document.getElementById("backgroundFile").value=""};
 document.getElementById("logoBtn").onclick=()=>document.getElementById("logoDialog").showModal();document.getElementById("closeLogo").onclick=()=>document.getElementById("logoDialog").close();document.getElementById("saveLogo").onclick=()=>{let f=document.getElementById("logoFile").files[0];if(!f){alert("ముందుగా Logo image ఎంచుకోండి.");return}if(f.size>1500000){alert("1.5 MB కంటే చిన్న Logo image ఎంచుకోండి.");return}let r=new FileReader();r.onload=()=>{logoData=r.result;persist();setLogo();document.getElementById("logoDialog").close()};r.readAsDataURL(f)};
 document.getElementById("exportBtn").onclick=()=>{let data={songs,folders,favorites,settings,logo:logoData,members};let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="olivala-songbook-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();document.getElementById("importFile").onchange=async e=>{try{let file=e.target.files[0];if(!file)return;let d=JSON.parse(await file.text());if(Array.isArray(d)){songs=d.filter(s=>Number.isSafeInteger(Number(s.id))&&Number(s.id)>0).map(s=>({...s,id:Number(s.id),folders:s.folders||(s.folder?[s.folder]:["Worship"])}))}else if(Array.isArray(d.songs)){songs=d.songs.filter(s=>Number.isSafeInteger(Number(s.id))&&Number(s.id)>0).map(s=>({...s,id:Number(s.id),folders:s.folders||(s.folder?[s.folder]:["Worship"])}));folders=d.folders||folders;favorites=d.favorites||[];settings=d.settings||{};logoData=d.logo||"";members=Array.isArray(d.members)?d.members:[]}else throw Error();persist();if(isAdmin)await syncSongsToCloud();applyTheme();setLogo();renderFolders();home();alert("Backup import అయింది.")}catch{alert("Backup file సరైంది కాదు.")}finally{e.target.value=""}};
+document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();document.getElementById("importFile").onchange=async e=>{try{let file=e.target.files[0];if(!file)return;let d=JSON.parse(await file.text());if(Array.isArray(d)){songs=d.map(s=>({...s,folders:s.folders||(s.folder?[s.folder]:["Worship"])}))}else if(Array.isArray(d.songs)){songs=d.songs.map(s=>({...s,folders:s.folders||(s.folder?[s.folder]:["Worship"])}));folders=d.folders||folders;favorites=d.favorites||[];settings=d.settings||{};logoData=d.logo||"";members=Array.isArray(d.members)?d.members:[]}else throw Error();persist();if(isAdmin)await syncSongsToCloud();applyTheme();setLogo();renderFolders();home();alert("Backup import అయింది.")}catch{alert("Backup file సరైంది కాదు.")}finally{e.target.value=""}};
 applyTheme();setLogo();renderFolders();startCloudListener();firebaseAuth.onAuthStateChanged(async user=>{if(user&&user.uid===ADMIN_UID){isAdmin=true;localStorage.setItem("olivala_admin_session","J.K.JOSH");document.getElementById("adminBtn").textContent="Admin";if(cloudSnapshotReady&&cloudSnapshotWasEmpty)await migrateLocalSongsToCloud();else if(cloudInvalidDocIds.size)await removeInvalidCloudSongs();home()}else{isAdmin=false;localStorage.removeItem("olivala_admin_session");document.getElementById("adminBtn").textContent="Login";renderList()}refreshLocalLiveView()});window.addEventListener("storage",e=>{if(e.key==="olivala_live_tabs")refreshLocalLiveView()});window.addEventListener("focus",refreshLocalLiveView);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshLocalLiveView()});setInterval(refreshLocalLiveView,15000);
 </script>
 </body></html>
