@@ -256,12 +256,23 @@ function setLogo(){["headerLogo","sideLogo"].forEach(id=>{let el=document.getEle
 function showDrawer(open){document.getElementById("sidebar").classList.toggle("open",open);document.getElementById("drawerShade").classList.toggle("hidden",!open)}
 function renderFolders(){document.getElementById("folderNav").innerHTML=folders.map(f=>`<button class="navitem ${activeView==="folder"&&activeFolder===f?"active":""}" data-folder="${esc(f)}">▸　${esc(f)}</button>`).join("");document.querySelectorAll("[data-folder]").forEach(b=>b.onclick=()=>{activeView="folder";activeFolder=b.dataset.folder;home();showDrawer(false)})}
 function addFolderPrompt(){if(!isAdmin){showDrawer(false);document.getElementById("loginDialog").showModal();return}let f=prompt("కొత్త Folder పేరు");if(!f||!f.trim())return;f=f.trim();if(folders.some(x=>x.toLowerCase()===f.toLowerCase())){alert("ఈ Folder ఇప్పటికే ఉంది.");return}folders.push(f);persist();renderFolders();renderFolderManager()}
+function updateLanguageLabels(){
+ const en=isEnglish();
+ document.getElementById("search").placeholder=en?"Search song name or number…":"పాట పేరు లేదా నంబర్ వెతకండి…";
+ document.getElementById("search").setAttribute("aria-label",en?"Search songs":"పాటలు వెతకండి");
+ document.getElementById("clearFilter").textContent=en?"Telugu Songs":"తెలుగు పాటలు";
+ document.querySelector('[data-view="telugu"]').textContent=en?"♫　Telugu Songs":"♫　తెలుగు పాటలు";
+ document.querySelector('[data-view="english"]').textContent="♫　English Songs";
+ document.getElementById("addBtn").textContent=en?"+ Add New Song":"+ కొత్త పాట Add చేయండి";
+ document.getElementById("backBtn").textContent=en?"← Song List":"← పాటల జాబితా";
+}
 function renderList(){
+ updateLanguageLabels();
  const q=document.getElementById("search").value.trim().toLowerCase();
  let filtered=songs.filter(s=>{let match=(String(s.title||"")+" "+String(s.titleEn||"")+" "+s.id).toLowerCase().includes(q);if(activeView==="favorites")return match&&favorites.includes(s.id);if(activeView==="folder")return match&&(s.folders||[]).includes(activeFolder);if(activeView==="english")return match&&Boolean((s.titleEn||"").trim()||(s.lyricsEn||"").trim());if(activeView==="telugu")return match&&Boolean((s.title||"").trim()||(s.lyrics||"").trim());return match}).sort((a,b)=>Number(a.id)-Number(b.id));
  document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===activeView));
  document.getElementById("count").textContent=`${filtered.length} ${isEnglish()?"songs":"పాటలు"}`;
- document.getElementById("listHeading").textContent=activeView==="favorites"?"Favorites":activeView==="folder"?activeFolder:activeView==="english"?"English Songs":activeView==="telugu"?"తెలుగు పాటలు":isEnglish()?"Songs":"పాటల జాబితా";
+ document.getElementById("listHeading").textContent=activeView==="favorites"?"Favorites":activeView==="folder"?activeFolder:activeView==="english"?"English Songs":activeView==="telugu"?(isEnglish()?"Song List":"పాటల జాబితా"):isEnglish()?"Song List":"పాటల జాబితా";
  document.getElementById("songList").innerHTML=filtered.length?filtered.map(s=>`<button class="song" data-id="${s.id}"><span><span class="num">${s.id}</span><strong>${esc(songName(s))}</strong><div class="muted" style="margin:5px 0 0 44px">${esc((s.folders||[]).join(", "))}</div></span><span>${favorites.includes(s.id)?"♥":"♡"}　›</span></button>`).join(""):'<p class="muted">పాటలు కనిపించలేదు.</p>';
  document.querySelectorAll(".song").forEach(b=>b.onclick=()=>openSong(Number(b.dataset.id)))
 }
