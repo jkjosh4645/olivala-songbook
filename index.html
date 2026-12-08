@@ -26,7 +26,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <div id="drawerShade" class="hidden"></div>
 <aside id="sidebar" aria-label="Navigation menu">
  <div class="sidehead"><div id="sideLogo" class="logo">♫</div><div><b>OLIVALA MINISTRIES</b><div class="muted">SONG BOOK</div></div></div>
- <button class="navitem active" data-view="telugu">♫　తెలుగు పాటలు</button>
+ <button class="navitem active" data-view="telugu">♫　Telugu Songs</button>
  <button class="navitem" data-view="english">♫　English Songs</button>
  <button class="navitem" data-view="favorites">♡　Favorites</button>
  <div class="sidecaption">SONG FOLDERS</div><div id="folderNav"></div>
@@ -42,8 +42,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 </div></header>
 <main>
  <section id="home">
-  <div class="toolbar"><input id="search" type="search" placeholder="పాట పేరు లేదా నంబర్ వెతకండి…" aria-label="Search songs"><button class="secondary" id="clearFilter">తెలుగు పాటలు</button></div>
-  <div class="card"><div class="topline"><strong id="listHeading">పాటల జాబితా</strong><span class="muted" id="count"></span></div><div id="songList"></div></div>
+  <div class="toolbar"><input id="search" type="search" placeholder="Search song name or number…" aria-label="Search songs"><button class="secondary" id="clearFilter">Telugu Songs</button></div>
+  <div class="card"><div class="topline"><strong id="listHeading">Song List</strong><span class="muted" id="count"></span></div><div id="songList"></div></div>
  </section>
  <section id="detail" class="hidden">
   <div class="row" style="margin-bottom:12px"><button class="secondary" id="backBtn">← పాటల జాబితా</button><button class="secondary" id="favoriteBtn">♡ Favorite</button></div>
@@ -54,7 +54,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
  <section id="adminPanel" class="card hidden">
   <div class="topline"><strong>Admin Dashboard</strong><button class="secondary" id="logoutBtn">Logout</button></div>
   <p class="muted">పాటలు Firebase ద్వారా అన్ని ఫోన్లలో Sync అవుతాయి. ఇతర Settings ఈ browser‌లో సేవ్ అవుతాయి.</p>
-  <button class="gold" id="addBtn">+ కొత్త పాట Add చేయండి</button>
+  <button class="gold" id="addBtn">+ Add New Song</button>
   <div class="row" style="margin-top:12px"><button class="secondary" id="membershipBtn">Membership – Song Edit / Update</button><button class="secondary" id="foldersBtn">Manage Folders</button></div>
   <div id="membershipSection" class="card hidden"><div class="topline"><strong>Membership – పాటలు Edit / Update</strong><button class="secondary" id="closeMembership">Close</button></div><input id="membershipSearch" type="search" placeholder="పాట పేరు / నంబర్ వెతకండి"><div id="membershipList"></div></div>
   <div class="row" style="margin-top:10px"><button class="secondary" id="themeBtn">Theme Settings</button><button class="secondary" id="logoBtn">Change Logo</button></div>
@@ -258,12 +258,12 @@ function renderFolders(){document.getElementById("folderNav").innerHTML=folders.
 function addFolderPrompt(){if(!isAdmin){showDrawer(false);document.getElementById("loginDialog").showModal();return}let f=prompt("కొత్త Folder పేరు");if(!f||!f.trim())return;f=f.trim();if(folders.some(x=>x.toLowerCase()===f.toLowerCase())){alert("ఈ Folder ఇప్పటికే ఉంది.");return}folders.push(f);persist();renderFolders();renderFolderManager()}
 function updateLanguageLabels(){
  const en=isEnglish();
- document.getElementById("search").placeholder=en?"Search song name or number…":"పాట పేరు లేదా నంబర్ వెతకండి…";
+ document.getElementById("search").placeholder="Search song name or number…";
  document.getElementById("search").setAttribute("aria-label",en?"Search songs":"పాటలు వెతకండి");
- document.getElementById("clearFilter").textContent=en?"Telugu Songs":"తెలుగు పాటలు";
- document.querySelector('[data-view="telugu"]').textContent=en?"♫　Telugu Songs":"♫　తెలుగు పాటలు";
+ document.getElementById("clearFilter").textContent="Telugu Songs";
+ document.querySelector('[data-view="telugu"]').textContent="♫　Telugu Songs";
  document.querySelector('[data-view="english"]').textContent="♫　English Songs";
- document.getElementById("addBtn").textContent=en?"+ Add New Song":"+ కొత్త పాట Add చేయండి";
+ document.getElementById("addBtn").textContent="+ Add New Song";
  document.getElementById("backBtn").textContent=en?"← Song List":"← పాటల జాబితా";
 }
 function renderList(){
@@ -272,7 +272,7 @@ function renderList(){
  let filtered=songs.filter(s=>{let match=(String(s.title||"")+" "+String(s.titleEn||"")+" "+s.id).toLowerCase().includes(q);if(activeView==="favorites")return match&&favorites.includes(s.id);if(activeView==="folder")return match&&(s.folders||[]).includes(activeFolder);if(activeView==="english")return match&&Boolean((s.titleEn||"").trim()||(s.lyricsEn||"").trim());if(activeView==="telugu")return match&&Boolean((s.title||"").trim()||(s.lyrics||"").trim());return match}).sort((a,b)=>Number(a.id)-Number(b.id));
  document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===activeView));
  document.getElementById("count").textContent=`${filtered.length} ${isEnglish()?"songs":"పాటలు"}`;
- document.getElementById("listHeading").textContent=activeView==="favorites"?"Favorites":activeView==="folder"?activeFolder:activeView==="english"?"English Songs":activeView==="telugu"?(isEnglish()?"Song List":"పాటల జాబితా"):isEnglish()?"Song List":"పాటల జాబితా";
+ document.getElementById("listHeading").textContent=activeView==="favorites"?"Favorites":activeView==="folder"?activeFolder:activeView==="english"?"English Songs":"Song List";
  document.getElementById("songList").innerHTML=filtered.length?filtered.map(s=>`<button class="song" data-id="${s.id}"><span><span class="num">${s.id}</span><strong>${esc(songName(s))}</strong><div class="muted" style="margin:5px 0 0 44px">${esc((s.folders||[]).join(", "))}</div></span><span>${favorites.includes(s.id)?"♥":"♡"}　›</span></button>`).join(""):'<p class="muted">పాటలు కనిపించలేదు.</p>';
  document.querySelectorAll(".song").forEach(b=>b.onclick=()=>openSong(Number(b.dataset.id)))
 }
