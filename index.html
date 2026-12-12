@@ -15,7 +15,7 @@ header{background:radial-gradient(circle at 70% 0%,#277b55 0,#075337 48%,#043b2a
 main{max-width:1500px;margin:16px auto;padding:0 14px 38px;display:grid;grid-template-columns:minmax(260px,34%) minmax(0,66%);gap:14px;align-items:start}.hero-title{text-align:center;font-size:clamp(20px,5vw,27px);margin:8px 0 16px;color:var(--navy)}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:13px}.toolbar input{flex:1;min-width:150px}
 input,textarea,select,button{font:inherit}input,textarea,select{border:1px solid var(--line);border-radius:11px;padding:11px;background:var(--surface);color:var(--ink);width:100%}button{border:1px solid #d6b957;border-radius:11px;padding:10px 14px;background:linear-gradient(145deg,#07583c,#06432f);color:white;font-weight:700;cursor:pointer;box-shadow:0 2px 4px #163c2818}button.secondary{background:#edf3e7;color:#145b45;border-color:#c7d4bd}button.danger{background:#a93232;border-color:#8d2424}button.gold{background:linear-gradient(145deg,#f6df91,#c69d39);color:#20352d}
 .card{background:linear-gradient(145deg,#fffef8,#f8f0d9);border:2px solid #c9a64d;border-radius:17px;padding:15px;margin:10px 0;box-shadow:0 4px 14px #193b6418,inset 0 0 0 2px #fff}.song{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;width:100%;background:transparent;color:var(--ink);padding:12px 6px;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}.song:hover{background:#edf5df}.song:last-child{border:0}.num{display:inline-block;background:#dff0c8;color:#145b45;border:1px solid #c5dca9;border-radius:50%;padding:6px 9px;font-weight:900;margin-right:8px}
-.hidden{display:none!important}.muted{color:var(--muted);font-size:13px}.lyrics{white-space:pre-wrap;line-height:2.15;font-size:clamp(18px,2vw,25px);text-align:center;padding:20px 12px;color:#171d17}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.topline{display:flex;justify-content:space-between;gap:10px;align-items:center}.field{display:block;margin:12px 0 5px;font-size:13px;font-weight:700}
+.hidden{display:none!important}.muted{color:var(--muted);font-size:13px}.lyrics{white-space:pre-wrap;line-height:2.15;font-size:clamp(18px,2vw,25px);text-align:left;padding:20px 12px;color:#171d17}.lyrics-block{text-align:left}.song-fav{flex:0 0 auto;border:0;background:transparent;box-shadow:none;color:#b58a18;padding:5px 7px;font-size:17px;line-height:1;min-width:32px}.song-fav:hover{background:#f5edcf}.song-main{display:block;flex:1;min-width:0;text-align:left}.song{width:100%}#editActions{gap:6px}#editActions button{flex:0 1 auto;font-size:12px;padding:7px 9px;line-height:1.25}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.topline{display:flex;justify-content:space-between;gap:10px;align-items:center}.field{display:block;margin:12px 0 5px;font-size:13px;font-weight:700}
 #home{grid-column:1;grid-row:1}#detail{grid-column:1/-1;grid-row:1;min-width:0}#detail article.card{height:calc(100dvh - 205px);min-height:420px;padding:22px 26px;background:linear-gradient(145deg,#fffef7,#fbf2d9);position:relative;overflow:hidden;display:flex;flex-direction:column}#detail article.card:before{content:"❧";position:absolute;left:14px;top:8px;color:#347a38;font-size:32px}#detail article.card:after{content:"❧";position:absolute;right:14px;bottom:8px;color:#347a38;font-size:32px;transform:rotate(180deg)}#songTitle{text-align:center;color:#075337;font-size:clamp(23px,3vw,34px);margin:12px 0}#songNumber{font-weight:800;color:#176b4c}#detail .row:first-child{justify-content:space-between;flex:0 0 auto}#detail .row:first-child button{flex:0 1 auto}#lyrics{min-height:0;overflow-y:auto;overscroll-behavior:contain;flex:1 1 auto;border:1px solid #d8c99a;border-radius:12px;background:#fffdf466}#detail article.card:before,#detail article.card:after{pointer-events:none}
 #sidebar{position:fixed;z-index:11;inset:10px auto 10px 10px;width:min(82vw,310px);background:var(--surface);padding:18px;border:2px solid #c9a64d;border-radius:16px;box-shadow:10px 0 35px #0003;transform:translateX(-115%);transition:transform .22s;overflow:auto}#sidebar.open{transform:translateX(0)}.sidehead{display:flex;align-items:center;gap:10px;margin-bottom:20px}.sidehead .logo{width:46px;height:46px;border-color:var(--gold);color:var(--navy)}.navitem{width:100%;text-align:left;background:transparent;color:var(--ink);margin:3px 0;padding:12px;border-radius:10px;box-shadow:none;border:1px solid transparent}.navitem.active,.navitem:hover{background:#eaf1e9;color:var(--navy);border-color:#d3b85f}.sidecaption{font-size:11px;color:var(--muted);font-weight:800;margin:18px 8px 6px}.folderchecks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.folderchecks label{display:flex;align-items:center;gap:7px;padding:9px;border:1px solid var(--line);border-radius:9px;font-size:13px}.folderchecks input{width:auto;margin:0}
 .membership-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.membership-row:last-child{border:0}
@@ -23,7 +23,7 @@ dialog{border:2px solid #c9a64d;border-radius:18px;max-width:490px;width:calc(10
 footer{text-align:center;color:#f4df9b;background:linear-gradient(90deg,#06452f,#0b6948,#06452f);border:2px solid #c9a64d;border-radius:12px;padding:18px;margin:10px 0 6px;font-weight:800;letter-spacing:2px}
 #drawerShade{position:fixed;inset:0;background:#07182d88;z-index:10}
 @media(max-width:850px){body{padding:6px}body:before{inset:3px;border-radius:15px}main{display:block;padding:0 9px 30px}#detail article.card{height:calc(100dvh - 185px);min-height:360px;padding:16px}#detail .lyrics{font-size:19px;padding:10px 4px}.logo{width:54px;height:54px}.headrow{gap:7px}}
-@media(max-width:430px){.headrow{gap:5px}.logo{width:42px;height:42px}.langbtn{padding:8px 7px;font-size:10px}.loginbtn{padding:8px 9px;font-size:11px}.brand{font-size:10px;letter-spacing:1px}.sub{font-size:9px;letter-spacing:1px}h1{font-size:21px}header{padding:12px 8px 15px}.lyrics{font-size:18px}}
+@media(max-width:430px){.headrow{gap:5px}.logo{width:42px;height:42px}.iconbtn{padding:6px 8px;font-size:19px}.loginbtn{padding:8px 9px;font-size:11px}.brand{font-size:10px;letter-spacing:1px}.sub{font-size:9px;letter-spacing:1px}h1{font-size:21px}header{padding:12px 8px 15px}.lyrics{font-size:18px;padding:10px 6px}#editActions{gap:5px}#editActions button{font-size:11px;padding:6px 7px}}
 </style>
 </head>
 <body>
@@ -43,7 +43,7 @@ footer{text-align:center;color:#f4df9b;background:linear-gradient(90deg,#06452f,
  <button class="iconbtn" id="menuBtn" aria-label="Open menu">☰</button>
  <div id="headerLogo" class="logo">♫</div>
  <div class="headtext"><div class="brand">OLIVALA MINISTRIES</div><h1>SONG BOOK</h1><div class="sub">VINUKONDA · CHURCH SONGS</div></div>
- <button class="langbtn" id="languageBtn">తెలుగు / English</button><button class="loginbtn" id="adminBtn">Login</button>
+ <button class="iconbtn" id="favoritesHeaderBtn" aria-label="Favorites" title="Favorites">⭐</button><button class="loginbtn" id="adminBtn">Login</button>
 </div><div class="hero-title" style="color:#f5df9b;margin:10px auto 0;font-weight:800">దేవుని స్తుతిద్దాము</div></header>
 <main>
  <section id="home">
@@ -51,9 +51,9 @@ footer{text-align:center;color:#f4df9b;background:linear-gradient(90deg,#06452f,
   <div class="card"><div class="topline"><strong id="listHeading">Song List</strong><span class="muted" id="count"></span></div><div id="songList"></div></div>
  </section>
  <section id="detail" class="hidden">
-  <div class="row" style="margin-bottom:12px"><button class="secondary" id="backBtn">← పాటల జాబితా</button><button class="secondary" id="favoriteBtn">♡ Favorite</button></div>
+  <div class="row" style="margin-bottom:12px"><button class="secondary" id="backBtn">← పాటల జాబితా</button></div>
   <article class="card"><div class="topline"><span class="muted" id="songNumber"></span><span class="muted">OLIVALA MINISTRIES</span></div><h2 id="songTitle"></h2><div id="songEnglish" class="muted"></div><hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><div id="lyrics" class="lyrics"></div>
-   <div id="editActions" class="row hidden" style="margin-top:18px;flex:0 0 auto"><button id="editBtn">Edit Telugu Song</button><button class="secondary" id="translationBtn">Add / Edit English Lyrics</button><button class="danger" id="deleteBtn">Delete</button></div>
+   <div id="editActions" class="row hidden" style="margin-top:18px;flex:0 0 auto"><button id="editBtn">✏️ Edit Telugu</button><button class="secondary" id="translationBtn">🌐 English Lyrics</button><button class="danger" id="deleteBtn">🗑️ Delete Song</button></div>
   </article>
  </section>
  <section id="adminPanel" class="card hidden">
@@ -307,8 +307,9 @@ function renderList(){
  document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===activeView));
  document.getElementById("count").textContent=`${filtered.length} ${isEnglish()?"songs":"పాటలు"}`;
  document.getElementById("listHeading").textContent=activeView==="favorites"?"Favorites":activeView==="folder"?activeFolder:activeView==="english"?"English Songs":activeView==="telugu"?"Telugu Songs":"All Songs";
- document.getElementById("songList").innerHTML=filtered.length?filtered.map(s=>`<button class="song" data-id="${s.id}"><span><span class="num">${s.id}</span><strong>${esc(activeView==="english"?(s.titleEn||s.title||""):s.title||s.titleEn||"")}</strong><div class="muted" style="margin:5px 0 0 44px">${esc((s.folders||[]).join(", "))}</div></span><span>${favorites.includes(s.id)?"♥":"♡"}　›</span></button>`).join(""):'<p class="muted">పాటలు కనిపించలేదు.</p>';
- document.querySelectorAll(".song").forEach(b=>b.onclick=()=>openSong(Number(b.dataset.id)));
+ document.getElementById("songList").innerHTML=filtered.length?filtered.map(s=>`<div class="song" data-id="${s.id}" role="button" tabindex="0"><span class="song-main"><span class="num">${s.id}</span><strong>${esc(activeView==="english"?(s.titleEn||s.title||""):s.title||s.titleEn||"")}</strong><div class="muted" style="margin:5px 0 0 44px">${esc((s.folders||[]).join(", "))}</div></span><button class="song-fav" type="button" data-fav="${s.id}" aria-label="${favorites.includes(s.id)?"Remove from favorites":"Add to favorites"}" title="Favorite">${favorites.includes(s.id)?"⭐":"☆"}</button></div>`).join(""):'<p class="muted">పాటలు కనిపించలేదు.</p>';
+ document.querySelectorAll(".song").forEach(b=>{b.onclick=()=>openSong(Number(b.dataset.id));b.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openSong(Number(b.dataset.id))}}});
+ document.querySelectorAll("[data-fav]").forEach(b=>b.onclick=e=>{e.stopPropagation();const id=Number(b.dataset.fav);favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];persist();renderList()});
 }
 function openSong(id){
  currentId=id;let s=songs.find(x=>Number(x.id)===Number(id));if(!s)return;
@@ -322,7 +323,6 @@ function openSong(id){
  if(englishView){lyricsEl.textContent=s.lyricsEn||"English lyrics ఇంకా చేర్చలేదు.";}
  else {const tel=s.lyrics||s.note||"పాట సాహిత్యం త్వరలో చేర్చబడుతుంది.";const en=s.lyricsEn||"";lyricsEl.innerHTML=`<div class="lyrics-block"><h3 style="color:#075337">తెలుగు పాట</h3><div style="white-space:pre-wrap">${esc(tel)}</div></div>${en?`<hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><div class="lyrics-block"><h3 style="color:#075337">English Lyrics</h3><div style="white-space:pre-wrap">${esc(en)}</div></div>`:""}`;}
  lyricsEl.scrollTop=0;
- document.getElementById("favoriteBtn").textContent=favorites.includes(id)?"♥ Favorite":"♡ Favorite";
  document.getElementById("editActions").classList.toggle("hidden",!isAdmin);
  document.getElementById("translationBtn").classList.toggle("hidden",englishView);
  document.getElementById("deleteBtn").textContent=activeView==="folder"?"ఈ Folder నుంచి తొలగించు":"Delete Song";
@@ -333,7 +333,7 @@ function renderFolderManager(){document.getElementById("folderManageList").inner
 function renderMembership(){let q=(document.getElementById("membershipSearch").value||"").trim().toLowerCase();let arr=songs.filter(s=>(String(s.id)+" "+(s.title||"")+" "+(s.titleEn||"")).toLowerCase().includes(q)).sort((a,b)=>Number(a.id)-Number(b.id));document.getElementById("membershipList").innerHTML=arr.length?arr.map(s=>`<div class="membership-row"><span><b>${s.id}.</b> ${esc(s.title||s.titleEn||"పేరు లేదు")}</span><button class="secondary" data-edit-song="${s.id}">Edit / Update</button></div>`).join(""):'<p class="muted">పాటలు లేవు.</p>';document.querySelectorAll("[data-edit-song]").forEach(b=>b.onclick=()=>showForm(Number(b.dataset.editSong)))}
 document.getElementById("menuBtn").onclick=()=>showDrawer(true);document.getElementById("drawerShade").onclick=()=>showDrawer(false);
 document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{activeView=b.dataset.view;activeFolder="";home();showDrawer(false)});
-document.getElementById("languageBtn").onclick=()=>{settings.language=(settings.language==="en"?"te":"en");activeView=settings.language==="en"?"english":"telugu";persist();home()};
+document.getElementById("favoritesHeaderBtn").onclick=()=>{activeView="favorites";activeFolder="";home()};
 document.getElementById("sideLogin").onclick=()=>{showDrawer(false);document.getElementById("loginDialog").showModal()};document.getElementById("sidebarAddFolder").onclick=addFolderPrompt;
 document.getElementById("adminBtn").onclick=()=>document.getElementById("loginDialog").showModal();
 document.getElementById("sideMembers").onclick=()=>{showDrawer(false);document.getElementById("memberName").value="";document.getElementById("memberPin").value="";document.getElementById("memberError").textContent="";document.getElementById("membersDialog").showModal()};
@@ -346,7 +346,6 @@ document.getElementById("search").oninput=renderList;
 document.getElementById("backBtn").onclick=()=>{if(detailHistoryActive){history.back()}else{home()}};
 // Android/phone hardware Back: return from an opened song to the all-songs list.
 window.addEventListener("popstate",()=>{if(!document.getElementById("detail").classList.contains("hidden")){detailHistoryActive=false;currentId=null;home()}});
-document.getElementById("favoriteBtn").onclick=()=>{if(currentId===null)return;favorites=favorites.includes(currentId)?favorites.filter(x=>x!==currentId):[...favorites,currentId];persist();openSong(currentId)};
 document.getElementById("addBtn").onclick=()=>showForm();document.getElementById("editBtn").onclick=()=>showForm(currentId);
 document.getElementById("translationBtn").onclick=()=>{const s=songs.find(x=>Number(x.id)===Number(currentId));if(!s)return;document.getElementById("translationTitle").value=s.titleEn||"";document.getElementById("translationLyrics").value=s.lyricsEn||"";document.getElementById("translationError").textContent="";document.getElementById("translationDialog").showModal()};
 document.getElementById("cancelTranslation").onclick=()=>document.getElementById("translationDialog").close();
