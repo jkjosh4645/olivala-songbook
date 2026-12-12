@@ -22,8 +22,36 @@ input,textarea,select,button{font:inherit}input,textarea,select{border:1px solid
 dialog{border:2px solid #c9a64d;border-radius:18px;max-width:490px;width:calc(100% - 28px);padding:21px;background:var(--surface);color:var(--ink);box-shadow:0 20px 80px #0004}dialog::backdrop{background:#07182dbb}
 footer{text-align:center;color:#f4df9b;background:linear-gradient(90deg,#06452f,#0b6948,#06452f);border:2px solid #c9a64d;border-radius:12px;padding:18px;margin:10px 0 6px;font-weight:800;letter-spacing:2px}
 #drawerShade{position:fixed;inset:0;background:#07182d88;z-index:10}
-@media(max-width:850px){body{padding:6px}body:before{inset:3px;border-radius:15px}main{display:block;padding:0 9px 30px}#detail article.card{height:calc(100dvh - 185px);min-height:360px;padding:16px}#detail .lyrics{font-size:19px;padding:10px 4px}.logo{width:54px;height:54px}.headrow{gap:7px}}
-@media(max-width:430px){.headrow{gap:5px}.logo{width:42px;height:42px}.iconbtn{padding:6px 8px;font-size:19px}.loginbtn{padding:8px 9px;font-size:11px}.brand{font-size:10px;letter-spacing:1px}.sub{font-size:9px;letter-spacing:1px}h1{font-size:21px}header{padding:12px 8px 15px}.lyrics{font-size:18px;padding:10px 6px}#editActions{gap:5px}#editActions button{font-size:11px;padding:6px 7px}}
+@media(max-width:850px){body{padding:6px}body:before{inset:3px;border-radius:15px}main{display:block;margin:8px auto 0;padding:0 9px 18px}#detail article.card{height:calc(100dvh - 225px);min-height:320px;padding:12px 14px 14px}#detail .lyrics{font-size:19px;padding:10px 4px}.logo{width:54px;height:54px}.headrow{gap:7px}#editActions{display:flex;flex-wrap:nowrap;gap:4px;margin-top:10px!important;justify-content:space-between}#editActions.hidden{display:none!important}#editActions button{flex:1 1 0;min-width:0;white-space:nowrap;font-size:10px;padding:7px 3px;line-height:1.2}}
+@media(max-width:430px){.headrow{gap:5px}.logo{width:42px;height:42px}.iconbtn{padding:6px 8px;font-size:19px}.loginbtn{padding:8px 9px;font-size:11px}.brand{font-size:10px;letter-spacing:1px}.sub{font-size:9px;letter-spacing:1px}h1{font-size:21px}header{padding:12px 8px 15px}.lyrics{font-size:18px;padding:10px 6px}#editActions{gap:3px}#editActions button{font-size:9.5px;padding:7px 2px}}
+
+/* Compact page layout; preserve song content and keep lyric text only slightly smaller. */
+header{padding:12px 12px 14px}
+.headrow{gap:9px}
+.logo{width:68px;height:68px}
+main{margin:10px auto;padding:0 11px 24px;gap:10px}
+.card{padding:12px;margin:8px 0;border-radius:15px}
+#detail article.card{height:calc(100dvh - 170px);min-height:390px;padding:17px 20px}
+#songTitle{margin:8px 0;font-size:clamp(22px,2.8vw,32px)}
+#lyrics{border-radius:10px}
+.lyrics{padding:16px 10px;line-height:2.05;font-size:clamp(17px,1.9vw,23.75px)}
+@media(max-width:850px){
+ header{padding:9px 7px 11px}
+ .logo{width:49px;height:49px}
+ main{margin:5px auto 0;padding:0 7px 12px}
+ .card{padding:9px;margin:6px 0}
+ #detail article.card{height:calc(100dvh - 185px);min-height:300px;padding:10px 11px 11px}
+ #songTitle{font-size:clamp(20px,4.5vw,25px);margin:6px 0}
+ #detail .lyrics{font-size:18px;padding:9px 4px;line-height:1.95}
+}
+@media(max-width:430px){
+ header{padding:8px 6px 9px}
+ .logo{width:39px;height:39px}
+ main{padding-left:5px;padding-right:5px}
+ #detail article.card{height:calc(100dvh - 165px);padding:9px 9px 10px}
+ #detail .lyrics{font-size:17px;padding:8px 4px;line-height:1.9}
+}
+
 </style>
 </head>
 <body>
@@ -51,7 +79,6 @@ footer{text-align:center;color:#f4df9b;background:linear-gradient(90deg,#06452f,
   <div class="card"><div class="topline"><strong id="listHeading">Song List</strong><span class="muted" id="count"></span></div><div id="songList"></div></div>
  </section>
  <section id="detail" class="hidden">
-  <div class="row" style="margin-bottom:12px"><button class="secondary" id="backBtn">← పాటల జాబితా</button></div>
   <article class="card"><div class="topline"><span class="muted" id="songNumber"></span><span class="muted">OLIVALA MINISTRIES</span></div><h2 id="songTitle"></h2><div id="songEnglish" class="muted"></div><hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><div id="lyrics" class="lyrics"></div>
    <div id="editActions" class="row hidden" style="margin-top:18px;flex:0 0 auto"><button id="editBtn">✏️ Edit Telugu</button><button class="secondary" id="translationBtn">🌐 English Lyrics</button><button class="danger" id="deleteBtn">🗑️ Delete Song</button></div>
   </article>
@@ -288,7 +315,6 @@ function updateLanguageLabels(){
  document.querySelector('[data-view="telugu"]').textContent="♫　Telugu Songs";
  document.querySelector('[data-view="english"]').textContent="♫　English Songs";
  document.getElementById("addBtn").textContent="+ Add New Song";
- document.getElementById("backBtn").textContent=en?"← Song List":"← పాటల జాబితా";
 }
 function renderList(){
  updateLanguageLabels();
@@ -343,7 +369,6 @@ document.getElementById("loginCancel").onclick=()=>document.getElementById("logi
 document.getElementById("loginSubmit").onclick=async()=>{const name=document.getElementById("adminName").value.trim(),pin=document.getElementById("pin").value,password=document.getElementById("firebasePassword").value,err=document.getElementById("loginError");if(name!=="J.K.JOSH"||pin!=="4546"){err.textContent="Admin పేరు లేదా PIN సరైంది కాదు.";return}if(!password){err.textContent="Firebase Password నమోదు చేయండి.";return}const btn=document.getElementById("loginSubmit");btn.disabled=true;err.textContent="Firebaseలో Sign in అవుతోంది…";try{const credential=await firebaseAuth.signInWithEmailAndPassword(ADMIN_EMAIL,password);if(credential.user.uid!==ADMIN_UID){await firebaseAuth.signOut();throw new Error("ఈ Email‌కు సంబంధించిన Firebase UID Firestore Rules‌లో ఉన్న Admin UID‌తో సరిపోలడం లేదు.")}isAdmin=true;localStorage.setItem("olivala_admin_session","J.K.JOSH");startMemberCloudListener();err.textContent="";document.getElementById("firebasePassword").value="";document.getElementById("loginDialog").close();document.getElementById("adminBtn").textContent="Admin";if(cloudSnapshotReady&&cloudSnapshotWasEmpty)await migrateLocalSongsToCloud();else if(cloudInvalidDocIds.size)await removeInvalidCloudSongs();home();if(currentId!==null)openSong(currentId)}catch(error){console.error("Admin Firebase sign-in failed:",error);err.textContent="Firebase Login విఫలమైంది: "+(error.code||error.message)+". Email/Password Authentication Enabled ఉందో చూడండి."}finally{btn.disabled=false}};
 document.getElementById("logoutBtn").onclick=async()=>{isAdmin=false;stopMemberCloudListener();localStorage.removeItem("olivala_admin_session");await firebaseAuth.signOut();document.getElementById("adminBtn").textContent="Login";document.getElementById("membershipSection").classList.add("hidden");home()};
 document.getElementById("search").oninput=renderList;
-document.getElementById("backBtn").onclick=()=>{if(detailHistoryActive){history.back()}else{home()}};
 // Android/phone hardware Back: return from an opened song to the all-songs list.
 window.addEventListener("popstate",()=>{if(!document.getElementById("detail").classList.contains("hidden")){detailHistoryActive=false;currentId=null;home()}});
 document.getElementById("addBtn").onclick=()=>showForm();document.getElementById("editBtn").onclick=()=>showForm(currentId);
