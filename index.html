@@ -52,6 +52,25 @@ main{margin:10px auto;padding:0 11px 24px;gap:10px}
  #detail .lyrics{font-size:17px;padding:8px 4px;line-height:1.9}
 }
 
+/* Responsive layouts for phones, tablets, laptops and large monitors. */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+img,video,canvas,svg{max-width:100%}
+main{width:100%;max-width:1500px;grid-template-columns:minmax(0,34%) minmax(0,66%)}
+#home,#detail,#adminPanel,#adminMembersPanel{min-width:0;max-width:100%}
+#detail article.card{min-width:0}
+#lyrics{max-width:100%;overflow-wrap:anywhere}
+@media(min-width:1200px){main{grid-template-columns:minmax(300px,34%) minmax(0,66%);gap:18px}header{padding-left:clamp(16px,3vw,34px);padding-right:clamp(16px,3vw,34px)}#detail article.card{height:calc(100dvh - 175px);min-height:480px}}
+@media(min-width:851px) and (max-width:1100px){main{grid-template-columns:minmax(250px,38%) minmax(0,62%);padding-left:10px;padding-right:10px}#detail article.card{height:calc(100dvh - 165px);padding:14px}}
+@media(max-width:850px){main{display:block;width:100%;max-width:100%}#home,#detail,#adminPanel,#adminMembersPanel{width:100%}#detail article.card{height:calc(100dvh - 170px);min-height:300px}header{position:relative;top:auto}.headrow{width:100%}}
+@media(max-width:560px){body{padding:5px}body:before{inset:2px;border-width:3px;border-radius:12px}body:after{font-size:16px;left:9px;bottom:5px}header{border-radius:12px;padding:8px 6px}.headrow{gap:5px}.logo{width:40px;height:40px}.brand{font-size:clamp(9px,2.5vw,12px);letter-spacing:.5px}h1{font-size:clamp(17px,5vw,23px);letter-spacing:1px}.sub{font-size:8px;letter-spacing:.5px}.loginbtn{padding:7px 8px;font-size:10px}.iconbtn{padding:6px 7px;font-size:18px}main{padding:0 4px 12px}.card{padding:9px}#detail article.card{height:calc(100dvh - 145px);min-height:260px;padding:8px}#detail .lyrics{font-size:clamp(16px,4.2vw,19px);line-height:1.85;padding:8px 5px}#songTitle{font-size:clamp(18px,5vw,24px)}.toolbar{gap:6px}.toolbar input{min-width:0}.row{gap:6px}.row>*{min-width:0}dialog{padding:14px}}
+@media(max-width:360px){.headrow{gap:3px}.logo{width:34px;height:34px}.brand{font-size:8px}h1{font-size:16px}.sub{font-size:7px}.loginbtn{padding:6px;font-size:9px}#editActions button{font-size:8px;padding:6px 1px}.song{gap:5px;padding:9px 3px}}
+@media(orientation:landscape) and (max-width:900px){#detail article.card{height:calc(100dvh - 100px);min-height:220px}header{padding-top:6px;padding-bottom:6px}.logo{width:36px;height:36px}}
+/* Final responsive sizing: grid columns share the available width without overflow. */
+@media(min-width:851px){main{display:grid;grid-template-columns:minmax(250px,0.38fr) minmax(0,0.62fr);gap:14px}}
+@media(min-width:1200px){main{grid-template-columns:minmax(300px,0.34fr) minmax(0,0.66fr);gap:18px}}
+@media(max-width:850px){main{display:block}#home,#detail{width:100%;max-width:100%}}
+@media(max-width:560px){body{overflow-x:hidden}header,.headrow,.headtext{min-width:0}#detail article.card{width:100%;max-width:100%}}
+
 </style>
 </head>
 <body>
@@ -130,6 +149,7 @@ main{margin:10px auto;padding:0 11px 24px;gap:10px}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script>
 
 // Firebase connection: shared Song Book data across devices
@@ -303,13 +323,76 @@ function startMemberCloudListener(){
  },error=>{console.error("Member live sync error:",error);document.getElementById("liveViewNote").textContent="Membership cloud sync error: "+error.message;});
 }
 function stopMemberCloudListener(){if(memberCloudUnsubscribe){memberCloudUnsubscribe();memberCloudUnsubscribe=null}memberCloudReady=false}
+// Cross-device live visitor presence using Firebase Realtime Database.
+const presenceDb = firebase.database();
+const presenceRoot = presenceDb.ref("presence");
+let presenceConnectionRef = null;
+let presenceAdminUnsubscribe = null;
+let presenceTrackingUid = null;
+let presenceCount = 0;
+function showLiveVisitorCount(count){
+ presenceCount = count;
+ const countEl = document.getElementById("liveVisitorCount");
+ const noteEl = document.getElementById("liveViewNote");
+ if (firebaseAuth.currentUser?.uid === ADMIN_UID) {
+   countEl.textContent = String(count);
+   noteEl.textContent = "ప్రస్తుతం Song Book Link ఓపెన్ చేసి కనెక్ట్ అయి ఉన్న పరికరాలు. సంఖ్య Firebase ద్వారా అన్ని ఫోన్లలో Live‌గా Update అవుతుంది.";
+ } else { countEl.textContent = "—"; }
+}
+function startAdminPresenceListener(){
+ if (presenceAdminUnsubscribe || firebaseAuth.currentUser?.uid !== ADMIN_UID) return;
+ const handler = presenceRoot.on("value", snapshot => {
+   let total = 0;
+   snapshot.forEach(userNode => { total += userNode.numChildren(); });
+   showLiveVisitorCount(total);
+ }, error => {
+   console.error("Live visitor listener error:", error);
+   document.getElementById("liveVisitorCount").textContent = "—";
+   document.getElementById("liveViewNote").textContent = "Live View permission error: " + error.message + ". Realtime Database Rules తనిఖీ చేయండి.";
+ });
+ presenceAdminUnsubscribe = () => presenceRoot.off("value", handler);
+}
+function stopAdminPresenceListener(){
+ if (presenceAdminUnsubscribe) { presenceAdminUnsubscribe(); presenceAdminUnsubscribe = null; }
+}
+async function startPresenceTracking(user){
+ if (!user) return;
+ if (presenceTrackingUid === user.uid && presenceConnectionRef) return;
+ presenceTrackingUid = user.uid;
+ try {
+   const connectedRef = presenceDb.ref(".info/connected");
+   connectedRef.on("value", async snap => {
+     if (snap.val() !== true || firebaseAuth.currentUser?.uid !== user.uid) return;
+     const userPresenceRef = presenceRoot.child(user.uid);
+     const connectionRef = userPresenceRef.push();
+     presenceConnectionRef = connectionRef;
+     try {
+       await connectionRef.onDisconnect().remove();
+       await connectionRef.set({ connectedAt: firebase.database.ServerValue.TIMESTAMP });
+     } catch (error) {
+       console.error("Presence write failed:", error);
+       document.getElementById("liveViewNote").textContent = "Live View write permission error: " + error.message + ". Realtime Database Rules తనిఖీ చేయండి.";
+     }
+   });
+   if (user.uid === ADMIN_UID) startAdminPresenceListener();
+ } catch (error) {
+   console.error("Presence tracking failed:", error);
+ }
+}
+async function ensurePresenceLogin(){
+ try {
+   if (!firebaseAuth.currentUser) await firebaseAuth.signInAnonymously();
+   else startPresenceTracking(firebaseAuth.currentUser);
+ } catch (error) {
+   console.error("Anonymous visitor login failed:", error);
+   document.getElementById("liveViewNote").textContent = "Live View కోసం Firebase Authentication‌లో Anonymous sign-in Enable చేయాలి: " + error.message;
+ }
+}
 function refreshLocalLiveView(){
- const now=Date.now(),key="olivala_live_tabs",tab=sessionStorage.getItem("olivala_tab_id")||("t"+Math.random().toString(36).slice(2));
- sessionStorage.setItem("olivala_tab_id",tab);let tabs={};try{tabs=JSON.parse(localStorage.getItem(key)||"{}")}catch{}
- tabs[tab]=now;Object.keys(tabs).forEach(k=>{if(now-tabs[k]>45000)delete tabs[k]});localStorage.setItem(key,JSON.stringify(tabs));
- if(firebaseAuth.currentUser?.uid!==ADMIN_UID){document.getElementById("liveVisitorCount").textContent="—";return}
- document.getElementById("liveVisitorCount").textContent=Object.keys(tabs).length;
- document.getElementById("liveViewNote").textContent="Membership ఇప్పుడు Firestore ద్వారా అన్ని ఫోన్లలో Admin‌కు live‌గా కనిపిస్తుంది. Visitor Live View మాత్రం ఈ browser tabs మాత్రమే చూపిస్తుంది.";
+ if (firebaseAuth.currentUser?.uid === ADMIN_UID) {
+   startAdminPresenceListener();
+   document.getElementById("liveVisitorCount").textContent = String(presenceCount);
+ } else document.getElementById("liveVisitorCount").textContent = "—";
 }
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function isEnglish(){return activeView==="english"}
@@ -410,6 +493,6 @@ document.getElementById("themeBtn").onclick=()=>{document.getElementById("themeM
 document.getElementById("logoBtn").onclick=()=>document.getElementById("logoDialog").showModal();document.getElementById("closeLogo").onclick=()=>document.getElementById("logoDialog").close();document.getElementById("saveLogo").onclick=()=>{let f=document.getElementById("logoFile").files[0];if(!f){alert("ముందుగా Logo image ఎంచుకోండి.");return}if(f.size>1500000){alert("1.5 MB కంటే చిన్న Logo image ఎంచుకోండి.");return}let r=new FileReader();r.onload=()=>{logoData=r.result;persist();setLogo();document.getElementById("logoDialog").close()};r.readAsDataURL(f)};
 document.getElementById("exportBtn").onclick=()=>{let data={songs,folders,favorites,settings,logo:logoData,members};let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="olivala-songbook-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();document.getElementById("importFile").onchange=async e=>{try{let file=e.target.files[0];if(!file)return;let d=JSON.parse(await file.text());if(Array.isArray(d)){songs=d.map(s=>({...s,folders:s.folders||(s.folder?[s.folder]:["Worship"])}))}else if(Array.isArray(d.songs)){songs=d.songs.map(s=>({...s,folders:s.folders||(s.folder?[s.folder]:["Worship"])}));folders=d.folders||folders;favorites=d.favorites||[];settings=d.settings||{};logoData=d.logo||"";members=Array.isArray(d.members)?d.members:[]}else throw Error();persist();if(isAdmin)await syncSongsToCloud();applyTheme();setLogo();renderFolders();home();alert("Backup import అయింది.")}catch{alert("Backup file సరైంది కాదు.")}finally{e.target.value=""}};
-applyTheme();setLogo();renderFolders();startCloudListener();firebaseAuth.onAuthStateChanged(async user=>{if(user&&user.uid===ADMIN_UID){isAdmin=true;startMemberCloudListener();localStorage.setItem("olivala_admin_session","J.K.JOSH");document.getElementById("adminBtn").textContent="Admin";document.getElementById("adminNav").classList.remove("hidden");if(cloudSnapshotReady&&cloudSnapshotWasEmpty)await migrateLocalSongsToCloud();else if(cloudInvalidDocIds.size)await removeInvalidCloudSongs();home()}else{isAdmin=false;stopMemberCloudListener();localStorage.removeItem("olivala_admin_session");document.getElementById("adminBtn").textContent="Login";document.getElementById("adminNav").classList.add("hidden");renderList()}refreshLocalLiveView()});window.addEventListener("storage",e=>{if(e.key==="olivala_live_tabs")refreshLocalLiveView()});window.addEventListener("focus",refreshLocalLiveView);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshLocalLiveView()});setInterval(refreshLocalLiveView,15000);
+applyTheme();setLogo();renderFolders();startCloudListener();firebaseAuth.onAuthStateChanged(async user=>{if(user&&user.uid===ADMIN_UID){isAdmin=true;startMemberCloudListener();localStorage.setItem("olivala_admin_session","J.K.JOSH");document.getElementById("adminBtn").textContent="Admin";document.getElementById("adminNav").classList.remove("hidden");if(cloudSnapshotReady&&cloudSnapshotWasEmpty)await migrateLocalSongsToCloud();else if(cloudInvalidDocIds.size)await removeInvalidCloudSongs();home();startPresenceTracking(user);startAdminPresenceListener()}else{isAdmin=false;stopMemberCloudListener();stopAdminPresenceListener();localStorage.removeItem("olivala_admin_session");document.getElementById("adminBtn").textContent="Login";document.getElementById("adminNav").classList.add("hidden");renderList();if(user)startPresenceTracking(user);else ensurePresenceLogin()}refreshLocalLiveView()});window.addEventListener("focus",refreshLocalLiveView);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshLocalLiveView()});
 </script>
 </body></html>
